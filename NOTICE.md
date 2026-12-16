@@ -22,11 +22,13 @@ to their respective owners.
   `tools/hdexport/chain/pc-hd` (MIT, see the LICENSE file there),
   `tools/hdexport/extract` (0BSD) and `tools/hdexport/vendor/pcpp` (BSD).
 - An original icon and logo.
+- One short gameplay clip (`docs/dam-hd-n64-switch.gif`), captured from this
+  port, to show what the project does.
 
 ## What it does not hold, and must never hold
 
-- No ROM, and no data, text, graphics, models, sound or music taken from any
-  release of the original game or its re-release.
+- No ROM, and no data, text, graphics, models, sound or music extracted from
+  any release of the original game or its re-release.
 - No encryption keys and no tools or instructions to decrypt anything.
 
 ## Your responsibility

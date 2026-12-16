@@ -2,6 +2,10 @@
 
 **Play it the way it was meant to be played back in the day.**
 
+![Switching between HD and N64 graphics on Dam, running on the Wii port](docs/dam-hd-n64-switch.gif)
+
+*Switching from HD to N64 graphics while playing (captured from the Wii port).*
+
 Half Luck is a native Wii port of the 1997 N64 first-person shooter
 **GoldenEye 007**. It renders
 directly through GX (no emulation) and lets you switch between the original
