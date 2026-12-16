@@ -80,7 +80,7 @@ Start **Half Luck** from the Homebrew Channel.
 
 HOME on a Wii Remote returns to the loader.
 
-Options: the installer's Options page sets all three. You can also put an
+Options: the installer's Options page sets all of these. You can also put an
 empty file with one of these names in `apps/halfluck`, and delete it to turn
 the option off again.
 
@@ -89,6 +89,7 @@ the option off again.
 | `cheats` | Every cheat of the cheat menu is unlocked from the start |
 | `alllevels` | Every mission, difficulty and the custom mode is open from the start |
 | `fps` | Shows the FPS counter |
+| `n64layout` | N64 pad on the GameCube port (e.g. through an adapter): Z fires, R aims |
 
 ## Command line
 

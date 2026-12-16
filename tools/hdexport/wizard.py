@@ -142,7 +142,10 @@ class Wizard(tk.Tk):
     HIDDEN = {'decomp': 'decomp', 'work': 'work'}
     OPTIONS = (('cheats', 'Unlock all cheats', 'Every cheat of the cheat menu is available from the start.'),
                ('levels', 'Unlock all levels', 'Every mission, difficulty and the custom mode is open from the start.'),
-               ('fps', 'Show the FPS counter', 'Shows the frames per second on screen while you play.'))
+               ('fps', 'Show the FPS counter', 'Shows the frames per second on screen while you play.'),
+               ('n64pad', 'N64 controller layout',
+                'For an N64 pad on the GameCube port, such as the Switch Online N64 controller behind an adapter: '
+                'Z fires, R aims and L is L, as on the N64.'))
     # (key, title, description); key None is a page without a field
     PAGES = (
         (None, 'Rights and responsible use',
@@ -175,7 +178,7 @@ class Wizard(tk.Tk):
          f'The game is put in apps/{APP}. A missing folder is created.'),
         ('options', 'Options',
          'Tick what you want; leave them empty for the game as it was. You can change this later by '
-         f'running the installer again, or by adding or deleting the files cheats, alllevels and fps in apps/{APP}.'),
+         f'running the installer again, or by adding or deleting the files cheats, alllevels, fps and n64layout in apps/{APP}.'),
         (None, 'Ready to install',
          'Check your choices below and press Install. The first install takes about half an hour, '
          'later ones a few minutes. You can leave this window open and do something else.'),

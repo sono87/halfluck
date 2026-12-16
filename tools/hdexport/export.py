@@ -3,7 +3,7 @@
     python tools/hdexport/export.py --rom <your N64 ROM (.z64)> \
         --source <your remaster download: the .zip, the package in it, or the
                   extracted folder> --dest <root of the Wii SD card / USB stick> \
-        [--cheats] [--levels] [--fps]
+        [--cheats] [--levels] [--fps] [--n64pad]
 
 Or start tools/hdexport/wizard.py for the same thing with a window.
 
@@ -448,13 +448,13 @@ class Run:
             if (REPO / 'meta' / name).exists():
                 shutil.copy2(REPO / 'meta' / name, out / name)
         shutil.copy2(a.rom, out / 'rom.z64')
-        for flag, name in (('cheats', 'cheats'), ('levels', 'alllevels'), ('fps', 'fps')):
+        for flag, name in (('cheats', 'cheats'), ('levels', 'alllevels'), ('fps', 'fps'), ('n64pad', 'n64layout')):
             f = out / name
             if getattr(a, flag):
                 f.write_bytes(b'')
             elif f.exists():
                 f.unlink()
-        on = [f for f in ('cheats', 'levels', 'fps') if getattr(a, f)]
+        on = [f for f in ('cheats', 'levels', 'fps', 'n64pad') if getattr(a, f)]
         log(f'    installed in {out}' + (f' with {", ".join(on)}' if on else ''))
 
 
@@ -530,6 +530,7 @@ def parser():
     ap.add_argument('--cheats', action='store_true', help='unlock every cheat-menu cheat')
     ap.add_argument('--levels', action='store_true', help='open every level and difficulty')
     ap.add_argument('--fps', action='store_true', help='show the frame counter')
+    ap.add_argument('--n64pad', action='store_true', help='N64 trigger layout (Switch Online N64 pad on a GC adapter)')
     ap.add_argument('--decomp', type=Path, default=REPO / 'decomp')
     ap.add_argument('--dol', type=Path)
     ap.add_argument('--xex', type=Path, help='an unencrypted default.xex, if the one in --source is encrypted')

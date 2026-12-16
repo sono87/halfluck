@@ -8,6 +8,7 @@
  * Classic Controller: ZR=Z  ZL/R=R  L=L  right stick=C buttons  +=Start
  */
 #include <stdio.h>
+#include <math.h>
 #include <ogc/pad.h>
 #include "shim.h"
 #include "host_input.h"
@@ -15,6 +16,8 @@ void log_printf(const char *fmt, ...);
 
 #define STICK_N64_MAX 80
 #define CSTICK_THRESHOLD 40
+#define GC_DEADZONE 18   /* raw PAD units, radius */
+#define GC_FULL 85       /* raw PAD units that give a full push */
 
 static OSContPad latched[MAXCONTROLLERS];
 void (*shim_input_hook)(OSContPad *p0); /* autotest: scripted input on port 1 */
@@ -70,12 +73,24 @@ static int read_gc(int ch, OSContPad *p)
         }
     }
     {
-        /* small deadzone against stick drift on real pads */
+        /* Radial deadzone. Pads behind adapters (8BitDo, Switch Online N64 pad)
+         * come to rest up to ~14 units off centre (seen in the Wii log), which
+         * the old 8-unit square deadzone let through: the player walked on his
+         * own. Movement is rescaled so it starts smoothly at the edge and a
+         * full push (~88) still gives full speed. */
         int sx = PAD_StickX(ch), sy = PAD_StickY(ch);
-        if (sx > -8 && sx < 8) sx = 0;
-        if (sy > -8 && sy < 8) sy = 0;
-        p->stick_x = clamp_stick(sx * STICK_N64_MAX / 90);
-        p->stick_y = clamp_stick(sy * STICK_N64_MAX / 90);
+        int m2 = sx * sx + sy * sy;
+        if (m2 <= GC_DEADZONE * GC_DEADZONE) {
+            sx = sy = 0;
+        } else {
+            float m = sqrtf((float)m2);
+            float s = (m - GC_DEADZONE) / (GC_FULL - GC_DEADZONE);
+            if (s > 1.0f) s = 1.0f;
+            sx = (int)(sx / m * s * STICK_N64_MAX);
+            sy = (int)(sy / m * s * STICK_N64_MAX);
+        }
+        p->stick_x = clamp_stick(sx);
+        p->stick_y = clamp_stick(sy);
     }
     int adapter = n64_layout();
     int graphics_chord = (b & (PAD_TRIGGER_L | PAD_TRIGGER_R | PAD_BUTTON_UP)) ==
