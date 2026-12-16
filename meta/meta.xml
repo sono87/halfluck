@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<app version="1">
+  <name>Half Luck</name>
+  <coder>Half Luck contributors</coder>
+  <version>1.0</version>
+  <release_date>20261215</release_date>
+  <short_description>Native Wii port, HD and N64 graphics</short_description>
+  <long_description>Native Wii port of an N64 shooter, built on your own computer from your own cartridge dump (rom.z64 in this folder). HD assets come from your own copy of the re-release.
+
+Switch graphics between HD and the N64 look at any time:
+- GameCube controller: press Z
+- Classic Controller: L + R + D-pad up
+- Wii Remote: + and - and D-pad up together
+- HOME on a Wii Remote returns to the loader.
+
+Options: an empty file named "cheats" next to boot.dol unlocks every cheat of the cheat menu; "alllevels" opens every mission and difficulty; "fps" shows the frame counter.
+
+Unofficial hobby project, not affiliated with or endorsed by any rights holder.</long_description>
+  <no_ios_reload/>
+</app>

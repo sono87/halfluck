@@ -1,0 +1,57 @@
+{
+ "about": "Names that come from the upstream decomp or from the user's game files. Kept here, out of the published source.",
+ "decomp_repo": "https://github.com/n64decomp/007.git",
+ "patches": [
+  "n64decomp-007-wii.patch",
+  "n64decomp-007-cheats.patch"
+ ],
+ "decomp_map": "build/u/ge007.u.map",
+ "constants_h": "src/bondconstants.h",
+ "aicommands_h": "src/bondaicommands.h",
+ "inventory_c": "src/game/bondinv.c",
+ "item_available_fn": "bondinvItemAvailable",
+ "cuff_body": {
+  "CUFF_BOILER": "BODY_Special_Operations_Uniform",
+  "CUFF_JUNGLE": "BODY_Jungle_Fatigues",
+  "CUFF_SNOW": "BODY_Parka",
+  "CUFF_BROSNAN": "BODY_Brosnan_Tuxedo",
+  "CUFF_CONNERY": "BODY_Brosnan_Tuxedo",
+  "CUFF_DALTON": "BODY_Brosnan_Tuxedo",
+  "CUFF_MOORE": "BODY_Brosnan_Tuxedo",
+  "CUFF_FOLDER": "BODY_Brosnan_Tuxedo"
+ },
+ "cuff_head": {
+  "CUFF_BOILER": "HEAD_Male_Brosnan_Boiler",
+  "CUFF_JUNGLE": "HEAD_Male_Brosnan_Jungle",
+  "CUFF_BROSNAN": "HEAD_Male_Brosnan_Tuxedo",
+  "CUFF_CONNERY": "HEAD_Male_Brosnan_Tuxedo",
+  "CUFF_DALTON": "HEAD_Male_Brosnan_Tuxedo",
+  "CUFF_MOORE": "HEAD_Male_Brosnan_Tuxedo",
+  "CUFF_FOLDER": "HEAD_Male_Brosnan_Tuxedo"
+ },
+ "body_default": "BODY_Formal_Wear",
+ "head_default": "HEAD_Male_Brosnan_Default",
+ "intro_logos": [
+  "rarewarelogo",
+  "goldeneyelogo"
+ ],
+ "key_prop": "chrgoldeneyekey",
+ "alt_outfits": [
+  [
+   24,
+   "timberbond"
+  ],
+  [
+   25,
+   "snowbond"
+  ]
+ ],
+ "dam_bodies": {
+  "2": "oliveguard",
+  "5": "djbond",
+  "18": "commguard",
+  "22": "boilerbond",
+  "23": "suitbond",
+  "37": "greatguard2"
+ }
+}

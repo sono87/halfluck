@@ -1,0 +1,3014 @@
+diff --git a/include/PR/gbi.h b/include/PR/gbi.h
+index ebfab07e..a80ab8c9 100644
+--- a/include/PR/gbi.h
++++ b/include/PR/gbi.h
+@@ -2477,11 +2477,11 @@ typedef union {
+         gsSPLoadUcodeEx((uc_start), (uc_dstart), SP_UCODE_DATA_SIZE)
+ 
+ #define	gSPLoadUcodeL(pkt, ucode)					\
+-        gSPLoadUcode((pkt), OS_K0_TO_PHYSICAL(&##ucode##TextStart),	\
+-		            OS_K0_TO_PHYSICAL(&##ucode##DataStart))
++        gSPLoadUcode((pkt), OS_K0_TO_PHYSICAL(&ucode##TextStart),	\
++		            OS_K0_TO_PHYSICAL(&ucode##DataStart))
+ #define	gsSPLoadUcodeL(ucode)						\
+-        gsSPLoadUcode(OS_K0_TO_PHYSICAL(&##ucode##TextStart),		\
+-		      OS_K0_TO_PHYSICAL(&##ucode##DataStart))
++        gsSPLoadUcode(OS_K0_TO_PHYSICAL(&ucode##TextStart),		\
++		      OS_K0_TO_PHYSICAL(&ucode##DataStart))
+ #endif
+ 
+ #ifdef	F3DEX_GBI_2
+diff --git a/include/PR/libaudio.h b/include/PR/libaudio.h
+index f0ee2c64..e965c827 100644
+--- a/include/PR/libaudio.h
++++ b/include/PR/libaudio.h
+@@ -165,7 +165,11 @@ typedef void    *ALFxRef;
+ #define AL_BANK_VERSION    0x4231	/* 'B1' */
+ 
+ /* Possible wavetable types */
+-enum    {AL_ADPCM_WAVE = 0,
++enum    {
++#ifdef TARGET_WII
++    __ENUMSIGNED_381ec70e_0 = -1, /* keep the enum signed like IDO */
++#endif
++AL_ADPCM_WAVE = 0,
+          AL_RAW16_WAVE};
+ 
+ typedef struct {
+@@ -411,6 +415,10 @@ Acmd    *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen);
+  * Audio Library event type definitions
+  */
+ enum ALMsg {
++#ifdef TARGET_WII
++    __ENUMSIGNED_381ec70e_1 = -1, /* keep the enum signed like IDO */
++#endif
++
+     AL_SEQ_REF_EVT,	/* Reference to a pending event in the sequence. */
+     AL_SEQ_MIDI_EVT,
+     AL_SEQP_MIDI_EVT,
+@@ -443,6 +451,10 @@ enum ALMsg {
+ #define AL_EVTQ_END     0x7fffffff
+ 
+ enum AL_MIDIstatus {
++#ifdef TARGET_WII
++    __ENUMSIGNED_381ec70e_2 = -1, /* keep the enum signed like IDO */
++#endif
++
+     /* For distinguishing channel number from status */
+     AL_MIDI_ChannelMask         = 0x0F,
+     AL_MIDI_StatusMask          = 0xF0,
+@@ -485,6 +497,10 @@ enum AL_MIDIstatus {
+ };
+ 
+ enum AL_MIDIctrl {
++#ifdef TARGET_WII
++    __ENUMSIGNED_381ec70e_3 = -1, /* keep the enum signed like IDO */
++#endif
++
+     AL_MIDI_VOLUME_CTRL         = 0x07,
+     AL_MIDI_PAN_CTRL            = 0x0A,
+     AL_MIDI_PRIORITY_CTRL       = 0x10, /* use general purpose controller for priority */
+@@ -504,6 +520,10 @@ enum AL_MIDIctrl {
+ };
+ 
+ enum AL_MIDImeta {
++#ifdef TARGET_WII
++    __ENUMSIGNED_381ec70e_4 = -1, /* keep the enum signed like IDO */
++#endif
++
+     AL_MIDI_META_TEMPO          = 0x51,
+     AL_MIDI_META_EOT            = 0x2f
+ };
+diff --git a/include/gbi_extension.h b/include/gbi_extension.h
+index 788607eb..d62b04d3 100644
+--- a/include/gbi_extension.h
++++ b/include/gbi_extension.h
+@@ -27,6 +27,10 @@
+ 
+ typedef enum
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_1eb98dcd_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+     TEXTURETYPE_LOD,
+     TEXTURETYPE_DETAIL,
+     TEXTURETYPE_MIPMAP,
+diff --git a/include/math.h b/include/math.h
+index d8186f6b..35d4e97e 100644
+--- a/include/math.h
++++ b/include/math.h
+@@ -362,6 +362,10 @@ extern float	ldexpf(float, int);
+ 
+     enum version
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_48f913f5_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+         c_issue_4,
+         ansi_1,
+         strict_ansi
+diff --git a/src/audi.c b/src/audi.c
+index 511cf31f..b7d26c83 100644
+--- a/src/audi.c
++++ b/src/audi.c
+@@ -359,7 +359,7 @@ void amCreateAudioManager(ALSynConfig* alconf)
+ 
+     if (alconf->fxType == AL_FX_CUSTOM)
+     {
+-        s32 sp48[CUSTOM_FX_SECTION_COUNT * CUSTOM_FX_SECTION_SIZE + 2] = CUSTOM_FX_PARAMS_N;
++        s32 sp48[CUSTOM_FX_SECTION_COUNT * CUSTOM_FX_SECTION_SIZE + 2]; __builtin_memcpy(sp48, CUSTOM_FX_PARAMS_N, sizeof(sp48));
+         alconf->params = sp48;
+         alInit(&g_AudioManager.g, alconf);
+     }
+diff --git a/src/bondaicommands.h b/src/bondaicommands.h
+index 6246306f..499edd6d 100644
+--- a/src/bondaicommands.h
++++ b/src/bondaicommands.h
+@@ -286,6 +286,10 @@
+ 
+ typedef enum GAILISTID
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_682fd805_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+     /**
+       Try aiming at bond, otherwise do nothing
+       @return No Return - AI List can only be changed by a 3rd party via SetChrAiList
+@@ -470,6 +474,10 @@ char *GAILIST_ToString[] = {
+ // command 18/19 - target body part values
+ typedef enum HITTARGET
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_682fd805_1 = -1, /* keep the enum signed like IDO */
++#endif
++
+     HIT_NULL_PART,          /* Null part, no reaction - 1x damage*/
+     HIT_LEFT_FOOT,          /* Left foot              - 1x damage*/
+     HIT_LEFT_LEG,           /* Left leg               - 1x damage*/
+diff --git a/src/bondconstants.h b/src/bondconstants.h
+index 45bd0ecd..d4809223 100644
+--- a/src/bondconstants.h
++++ b/src/bondconstants.h
+@@ -137,6 +137,10 @@ typedef enum NAME \
+ 
+ typedef enum ATTACKTYPE
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+     ATTACKTYPE_NONE,
+     ATTACKTYPE_BOND      = 1 << 0, // aim/shoot at Bond
+     ATTACKTYPE_FORWARD   = 1 << 1, // aim/shoot in front of self
+@@ -148,6 +152,7 @@ typedef enum ATTACKTYPE
+     ATTACKTYPE_TARGET    = 1 << 7  // aim/shoot at whatever is in the chrs `target` field
+ }ATTACKTYPE;
+ #if 0
++#ifdef __sgi
+ BITFLAG(ATTACKTYPE,
+         BOND,      /* aim/shoot at Bond                                                */
+         FORWARD,   /* aim/shoot in front of self                                       */
+@@ -158,11 +163,33 @@ BITFLAG(ATTACKTYPE,
+         DONTTURN,  /* dont do a shooting animation that would change the chrs direction*/
+         TARGET     /* aim/shoot at whatever is in the chrs `target` field              */
+ )
++#else /* expanded for non-IDO compilers */
++typedef enum ATTACKTYPE
++{
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_1 = -1, /* keep the enum signed like IDO */
++#endif
++
++    ATTACKTYPE_NONE,
++    ATTACKTYPE_BOND = 1u << 0,
++    ATTACKTYPE_FORWARD = 1u << 1,
++    ATTACKTYPE_CHR = 1u << 2,
++    ATTACKTYPE_PAD = 1u << 3,
++    ATTACKTYPE_DIRECTION = 1u << 4,
++    ATTACKTYPE_AIMONLY = 1u << 5,
++    ATTACKTYPE_DONTTURN = 1u << 6,
++    ATTACKTYPE_TARGET = 1u << 7,
++} ATTACKTYPE;
++#endif
+ #endif
+ 
+ // character flags
+ typedef enum CHRHIDDEN
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_2 = -1, /* keep the enum signed like IDO */
++#endif
++
+     CHRHIDDEN_NONE,
+     CHRHIDDEN_DROP_HELD_ITEMS       = 0x0001, // drop held items/weapons
+     CHRHIDDEN_ALERT_GUARD_RELATED   = 0x0002, // Alert Guard
+@@ -230,6 +257,10 @@ typedef enum CHRFLAG
+ }CHRFLAG;
+ 
+ enum CHR_RENDER_PART {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_3 = -1, /* keep the enum signed like IDO */
++#endif
++
+     CHR_RENDERPART_HEAD,
+     CHR_RENDERPART_TORSO,
+     CHR_RENDERPART_LEFT_ARM,
+@@ -239,6 +270,10 @@ enum CHR_RENDER_PART {
+ // collision detection types
+ typedef enum CDTYPE
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_4 = -1, /* keep the enum signed like IDO */
++#endif
++
+     CDTYPE_OBJS                   = 0x0001,
+     CDTYPE_DOORS                  = 0x0002,
+     CDTYPE_PLAYERS                = 0x0004,
+@@ -279,16 +314,42 @@ typedef enum GUARD_SETUP_FLAG // u16
+ } GUARD_SETUP_FLAG;
+ 
+ //chr flags2
++#ifdef __sgi
+ BITFLAG(FLAGS2,
+         DONT_POINT_AT_BOND,
+         02,
+         04
+ )
++#else /* expanded for non-IDO compilers */
++typedef enum FLAGS2
++{
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_5 = -1, /* keep the enum signed like IDO */
++#endif
++
++    FLAGS2_NONE,
++    FLAGS2_DONT_POINT_AT_BOND = 1u << 0,
++    FLAGS2_02 = 1u << 1,
++    FLAGS2_04 = 1u << 2,
++} FLAGS2;
++#endif
+ 
+ //PROP SOUND (Unknown values, only name known)
++#ifdef __sgi
+ BITFLAG(PS_FLAGS2,
+         NO_DISTANCEQ
+ )
++#else /* expanded for non-IDO compilers */
++typedef enum PS_FLAGS2
++{
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_6 = -1, /* keep the enum signed like IDO */
++#endif
++
++    PS_FLAGS2_NONE,
++    PS_FLAGS2_NO_DISTANCEQ = 1u << 0,
++} PS_FLAGS2;
++#endif
+ 
+ // prop definition flags
+ typedef enum PROPFLAG
+@@ -379,6 +440,10 @@ typedef enum PROPFLAG2
+ // Flags on DoorRecord.doorFlags (u16, offset 0x98)
+ typedef enum DOORFLAG
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_7 = -1, /* keep the enum signed like IDO */
++#endif
++
+     DOORFLAG_EXTENDEDY       = 0x00000001,
+     DOORFLAG_WINDOWED        = 0x00000002,
+     DOORFLAG_CLIP_TO_BBOX    = 0x00000004, // Clip the mesh to the shrinking/expanding bbox while sliding
+@@ -387,6 +452,10 @@ typedef enum DOORFLAG
+ 
+ typedef enum DOORSTATE
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_8 = -1, /* keep the enum signed like IDO */
++#endif
++
+     DOORSTATE_STATIONARY,
+     DOORSTATE_OPENING, // also OPEN but NOT AIlist compatible (02)
+     DOORSTATE_CLOSING, // also CLOSE but NOT AIlist compatible (01)
+@@ -395,6 +464,10 @@ typedef enum DOORSTATE
+ 
+ typedef enum DOORTYPE
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_9 = -1, /* keep the enum signed like IDO */
++#endif
++
+     DOORTYPE_SLIDING,
+     DOORTYPE_FLEXI1,   // Bunker flexi door
+     DOORTYPE_FLEXI2,
+@@ -409,6 +482,10 @@ typedef enum DOORTYPE
+ 
+ typedef enum DOOR_OPEN_SOUND
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_10 = -1, /* keep the enum signed like IDO */
++#endif
++
+     DOOR_OPEN_SOUND_NONE,
+     DOOR_OPEN_SOUND_01,
+     DOOR_OPEN_SOUND_02,
+@@ -432,6 +509,10 @@ typedef enum DOOR_OPEN_SOUND
+ 
+ typedef enum DROPTYPE
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_11 = -1, /* keep the enum signed like IDO */
++#endif
++
+     DROPTYPE_DEFAULT      = 1,
+     DROPTYPE_SURRENDER    = 2,
+     DROPTYPE_THROWGRENADE = 3,
+@@ -465,6 +546,7 @@ typedef enum PROJECTILEFLAG
+ #define EMBEDMENTFLAG_FREE 0x00000001
+ 
+ /* door lock flags*/
++#ifdef __sgi
+ BITFLAG(DOOR_LOCK,
+         0,
+         1,
+@@ -475,9 +557,31 @@ BITFLAG(DOOR_LOCK,
+         6,
+         7
+ )
++#else /* expanded for non-IDO compilers */
++typedef enum DOOR_LOCK
++{
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_12 = -1, /* keep the enum signed like IDO */
++#endif
++
++    DOOR_LOCK_NONE,
++    DOOR_LOCK_0 = 1u << 0,
++    DOOR_LOCK_1 = 1u << 1,
++    DOOR_LOCK_2 = 1u << 2,
++    DOOR_LOCK_3 = 1u << 3,
++    DOOR_LOCK_4 = 1u << 4,
++    DOOR_LOCK_5 = 1u << 5,
++    DOOR_LOCK_6 = 1u << 6,
++    DOOR_LOCK_7 = 1u << 7,
++} DOOR_LOCK;
++#endif
+ 
+ /** PropDefHeaderRecord->state only u8 */
+ typedef enum PROPSTATE {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_13 = -1, /* keep the enum signed like IDO */
++#endif
++
+     PROPSTATE_NONE = 0x00,
+     PROPSTATE_DAMAGED = 0x01,
+     PROPSTATE_2 = 0x02, // maybe "double damaged"
+@@ -493,6 +597,10 @@ typedef enum PROPSTATE {
+ 
+ typedef enum STANTILEFLAG
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_14 = -1, /* keep the enum signed like IDO */
++#endif
++
+     STANTILEFLAG_NORMAL      = 0x01,
+     STANTILEFLAG_FORCECROUCH = 0x02,
+     STANTILEFLAG_04          = 0x04,
+@@ -502,12 +610,27 @@ typedef enum STANTILEFLAG
+     STANTILEFLAG_LADDER      = 0x40
+ } STANTILE_FLAG;
+ 
++#ifdef __sgi
+ BITFLAG(PLAYERFLAG,
+         LOCKCONTROLS,
+         NOCONTROL,
+         NOTIMER
+ )
++#else /* expanded for non-IDO compilers */
++typedef enum PLAYERFLAG
++{
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_15 = -1, /* keep the enum signed like IDO */
++#endif
++
++    PLAYERFLAG_NONE,
++    PLAYERFLAG_LOCKCONTROLS = 1u << 0,
++    PLAYERFLAG_NOCONTROL = 1u << 1,
++    PLAYERFLAG_NOTIMER = 1u << 2,
++} PLAYERFLAG;
++#endif
+ //PropDef bitflag canonically PROPHID_
++#ifdef __sgi
+ BITFLAG(RUNTIMEBITFLAG,
+         00000001,
+         00000002,
+@@ -542,6 +665,44 @@ BITFLAG(RUNTIMEBITFLAG,
+         40000000,
+         80000000
+ )
++#else /* expanded for non-IDO compilers */
++typedef enum RUNTIMEBITFLAG
++{
++    RUNTIMEBITFLAG_NONE,
++    RUNTIMEBITFLAG_00000001 = 1u << 0,
++    RUNTIMEBITFLAG_00000002 = 1u << 1,
++    RUNTIMEBITFLAG_REMOVE = 1u << 2,
++    RUNTIMEBITFLAG_ISRETICK = 1u << 3,
++    RUNTIMEBITFLAG_TAGGED = 1u << 4,
++    RUNTIMEBITFLAG_THROWING_KNIFE_RELATED = 1u << 5,
++    RUNTIMEBITFLAG_EMBEDDED = 1u << 6,
++    RUNTIMEBITFLAG_HASPROJECTILE = 1u << 7,
++    RUNTIMEBITFLAG_00000100 = 1u << 8,
++    RUNTIMEBITFLAG_BEENOPENED = 1u << 9,
++    RUNTIMEBITFLAG_DESTROYED = 1u << 10,
++    RUNTIMEBITFLAG_00000800 = 1u << 11,
++    RUNTIMEBITFLAG_00001000 = 1u << 12,
++    RUNTIMEBITFLAG_PADLOCKEDDOOR = 1u << 13,
++    RUNTIMEBITFLAG_ACTIVATED = 1u << 14,
++    RUNTIMEBITFLAG_00008000 = 1u << 15,
++    RUNTIMEBITFLAG_00010000 = 1u << 16,
++    RUNTIMEBITFLAG_00020000 = 1u << 17,
++    RUNTIMEBITFLAG_00040000 = 1u << 18,
++    RUNTIMEBITFLAG_HASOWNER = 1u << 19,
++    RUNTIMEBITFLAG_00100000 = 1u << 20,
++    RUNTIMEBITFLAG_00200000 = 1u << 21,
++    RUNTIMEBITFLAG_00400000 = 1u << 22,
++    RUNTIMEBITFLAG_00800000 = 1u << 23,
++    RUNTIMEBITFLAG_01000000 = 1u << 24,
++    RUNTIMEBITFLAG_02000000 = 1u << 25,
++    RUNTIMEBITFLAG_04000000 = 1u << 26,
++    RUNTIMEBITFLAG_08000000 = 1u << 27,
++    RUNTIMEBITFLAG_10000000 = 1u << 28,
++    RUNTIMEBITFLAG_20000000 = 1u << 29,
++    RUNTIMEBITFLAG_40000000 = 1u << 30,
++    RUNTIMEBITFLAG_80000000 = 1u << 31,
++} RUNTIMEBITFLAG;
++#endif
+ 
+ #define RUNTIMEBITFLAG_OWNER          0x60000
+ #define RUNTIMEBITSHIFT_OWNER         0x11
+@@ -712,6 +873,10 @@ COUNT does not cause allocation of storage or change resulting
+ 
+ typedef enum AI_CMD
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_16 = -1, /* keep the enum signed like IDO */
++#endif
++
+ #ifndef _SYNHILITE
+ 
+ // makes enum list
+@@ -747,6 +912,10 @@ typedef enum AI_CMD
+  */
+ typedef enum ANIMATIONS
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_17 = -1, /* keep the enum signed like IDO */
++#endif
++
+     ANIM_idle,
+     ANIM_fire_standing,
+     ANIM_fire_standing_fast,
+@@ -1121,6 +1290,10 @@ char *ANIMATIONS_ToString[] = {
+ #endif
+ typedef enum AIRCRAFT_ANIMATION
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_18 = -1, /* keep the enum signed like IDO */
++#endif
++
+     AIRCRAFT_ANIMATION_helicopter_cradle,
+     AIRCRAFT_ANIMATION_plane_runway,
+     AIRCRAFT_ANIMATION_helicopter_takeoff,
+@@ -1139,6 +1312,10 @@ values need to be verified against cheat.c : void cheatButtonHandleCheatsTurnedO
+ */
+ typedef enum CHEAT_IDS
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_19 = -1, /* keep the enum signed like IDO */
++#endif
++
+ 
+     CHEAT_UNUSED,
+     CHEAT_EXTRA_MP_CHARS,
+@@ -1227,6 +1404,10 @@ typedef enum CHEAT_IDS
+ 
+ typedef enum CONTROLLER_CONFIG
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_20 = -1, /* keep the enum signed like IDO */
++#endif
++
+     /* 1.1 */
+     CONTROLLER_CONFIG_HONEY,
+ 
+@@ -1256,6 +1437,10 @@ typedef enum CONTROLLER_CONFIG
+ 
+ enum WALLETBOND_SWITCHNAMES
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_21 = -1, /* keep the enum signed like IDO */
++#endif
++
+     SW_TABS,
+     SW_PAPER,
+     SW_EYESONLY,
+@@ -1303,6 +1488,10 @@ enum WALLETBOND_SWITCHNAMES
+ 
+ typedef enum GAMELENGTH
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_22 = -1, /* keep the enum signed like IDO */
++#endif
++
+     LEN_UNLIMITED,
+     LEN_5MIN,
+     LEN_10MIN,
+@@ -1315,6 +1504,10 @@ typedef enum GAMELENGTH
+ 
+ typedef enum CUFF_TYPES
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_23 = -1, /* keep the enum signed like IDO */
++#endif
++
+     CUFF_BLUE,
+     CUFF_BROSNAN,
+     CUFF_JUNGLE,
+@@ -1340,6 +1533,10 @@ char *CUFF_TYPES_ToString[] = {
+ 
+ typedef enum CREDITS_ALIGNMENT
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_24 = -1, /* keep the enum signed like IDO */
++#endif
++
+     CREDITS_ALIGN_PREVIOUS = -1,
+     CREDITS_ALIGN_RIGHT,
+     CREDITS_ALIGN_LEFT,
+@@ -1348,6 +1545,10 @@ typedef enum CREDITS_ALIGNMENT
+ 
+ typedef enum CROUCH
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_25 = -1, /* keep the enum signed like IDO */
++#endif
++
+     CROUCH_SQUAT,
+     CROUCH_HALF,
+     CROUCH_STAND
+@@ -1355,6 +1556,10 @@ typedef enum CROUCH
+ 
+ typedef enum DEBUG_OPTIONS
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_26 = -1, /* keep the enum signed like IDO */
++#endif
++
+     DEB_MOVE_VIEW,
+     DEB_STAN_VIEW,
+     DEB_BOND_VIEW,
+@@ -1437,6 +1642,10 @@ typedef enum DEBUG_OPTIONS
+ 
+ typedef enum DIFFICULTY
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_27 = -1, /* keep the enum signed like IDO */
++#endif
++
+     DIFFICULTY_MULTI = -1,
+     DIFFICULTY_AGENT,
+     DIFFICULTY_SECRET,
+@@ -1457,6 +1666,10 @@ char *DIFFICULTY_ToString[] = {
+ 
+ typedef enum ENVIRONMENTDATA_IDS
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_28 = -1, /* keep the enum signed like IDO */
++#endif
++
+     ENVIRONMENTDATA_PLAYERS_1,
+     ENVIRONMENTDATA_ALT       = 100,
+     ENVIRONMENTDATA_PLAYERS_2 = 200,
+@@ -1470,6 +1683,10 @@ typedef enum ENVIRONMENTDATA_IDS
+ 
+ typedef enum E_EXPLOSIONTYPE
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_29 = -1, /* keep the enum signed like IDO */
++#endif
++
+     EXPLOSION_BREAK_OBJECT,
+     EXPLOSION_BREAK_OBJECT2,
+     EXPLOSION_MEDIUM,
+@@ -1495,6 +1712,10 @@ typedef enum E_EXPLOSIONTYPE
+ */
+ typedef enum EXPLOSION_DEF
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_30 = -1, /* keep the enum signed like IDO */
++#endif
++
+     EXPLOSION_DEF_00,
+     EXPLOSION_DEF_01,
+     EXPLOSION_DEF_02,
+@@ -1522,6 +1743,10 @@ typedef enum EXPLOSION_DEF
+ 
+ typedef enum GAMEMODE
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_31 = -1, /* keep the enum signed like IDO */
++#endif
++
+     GAMEMODE_INTRO = -1,
+     GAMEMODE_SOLO,
+     GAMEMODE_MULTI,
+@@ -1530,6 +1755,10 @@ typedef enum GAMEMODE
+ 
+ typedef enum GUN_ANIMATION_STATE_IDS
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_32 = -1, /* keep the enum signed like IDO */
++#endif
++
+     GUN_ANIM_STATE_IDLE,
+     GUN_ANIM_STATE_TRIGGER_PRESS,
+     GUN_ANIM_STATE_FIRE,
+@@ -1580,6 +1809,10 @@ typedef enum GUNHAND //Canonical name
+ /*Hit Type for triangle (Canonical name)*/
+ typedef enum HIT_TYPE
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_33 = -1, /* keep the enum signed like IDO */
++#endif
++
+     HIT_DEFAULT,
+     HIT_STONE,
+     HIT_WOOD,
+@@ -1616,6 +1849,10 @@ typedef enum HIT_TYPE
+ #define IMAGE(NAME, SZ, HS, HT, F3, F4, F5, F6) IMAGE_##NAME,
+     typedef enum IMAGEIDS
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_34 = -1, /* keep the enum signed like IDO */
++#endif
++
+ #include <assets/images.def>
+     IMAGEIDS_COUNT
+ } IMAGEIDS;
+@@ -1624,6 +1861,10 @@ typedef enum HIT_TYPE
+ #define IMAGE(NAME, SZ, HS, HT, F3, F4, F5, F6) IMAGE_ ## NAME ## _SIZE = SZ,
+ typedef enum IMGAGESIZES
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_35 = -1, /* keep the enum signed like IDO */
++#endif
++
+ #include <assets/images.def>
+     IMGAGESIZES_COUNT
+ } IMGAGESIZES;
+@@ -1631,7 +1872,11 @@ typedef enum IMGAGESIZES
+ #endif
+ 
+ typedef enum LEVELID
+-{ // skyID since only used by Sky and does not reflect levelID, rather in past
++{
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_36 = -1, /* keep the enum signed like IDO */
++#endif
++ // skyID since only used by Sky and does not reflect levelID, rather in past
+   // SkyID has been confused with Sky[Index].
+     LEVELID_NONE    = -1,
+     LEVELID_DEFAULT,
+@@ -1749,6 +1994,10 @@ char *LEVELID_ToString[] = {
+ 
+ typedef enum LEVEL_SOLO_SEQUENCE
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_37 = -1, /* keep the enum signed like IDO */
++#endif
++
+     SP_LEVEL_DAM,
+     SP_LEVEL_FACILITY,
+     SP_LEVEL_RUNWAY,
+@@ -1774,6 +2023,10 @@ typedef enum LEVEL_SOLO_SEQUENCE
+ 
+ typedef enum LEVEL_INDEX
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_38 = -1, /* keep the enum signed like IDO */
++#endif
++
+     LEVEL_INDEX_SEVBUNKER,
+     LEVEL_INDEX_SILO,
+     LEVEL_INDEX_STATUE,
+@@ -1817,6 +2070,10 @@ typedef enum LEVEL_INDEX
+ 
+ typedef enum TEXT_ALIGNMENT
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_39 = -1, /* keep the enum signed like IDO */
++#endif
++
+     LEFT_ALIGN,
+     CENTER_ALIGN,
+     RIGHT_ALIGN,
+@@ -1828,6 +2085,10 @@ typedef enum TEXT_ALIGNMENT
+ 
+ typedef enum MENU
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_40 = -1, /* keep the enum signed like IDO */
++#endif
++
+     MENU_INVALID = -1,
+     MENU_LEGAL_SCREEN,
+     MENU_NINTENDO_LOGO,
+@@ -1860,12 +2121,20 @@ typedef enum MENU
+ 
+ typedef enum mission_setup_type
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_41 = -1, /* keep the enum signed like IDO */
++#endif
++
+     MISSION_PART,
+     MISSION_HEADER
+ } mission_setup_type;
+ 
+ typedef enum MISSION_BRIEFING
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_42 = -1, /* keep the enum signed like IDO */
++#endif
++
+     BRIEF_OVERVIEW,
+     BRIEF_M,
+     BRIEF_Q,
+@@ -1874,6 +2143,10 @@ typedef enum MISSION_BRIEFING
+ 
+ typedef enum MODELNODE_OPCODE
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_43 = -1, /* keep the enum signed like IDO */
++#endif
++
+     MODELNODE_OPCODE_NULL,
+     MODELNODE_OPCODE_HEADER,
+     MODELNODE_OPCODE_GROUP,
+@@ -1904,6 +2177,10 @@ typedef enum MODELNODE_OPCODE
+ 
+ typedef enum MODELNODE_CHILD
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_44 = -1, /* keep the enum signed like IDO */
++#endif
++
+     MODELNODE_CHILD_NULL,
+     MODELNODE_CHILD_VTX,
+     MODELNODE_CHILD_IMAGE,
+@@ -1913,12 +2190,20 @@ typedef enum MODELNODE_CHILD
+ 
+ typedef enum MODEL_GROUP_MTX_BUILD_FLAGS
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_45 = -1, /* keep the enum signed like IDO */
++#endif
++
+     MODELGROUP_MTX_HAS_MATRIX1 = 0x0100,
+     MODELGROUP_MTX_HAS_MATRIX2 = 0x0200
+ } MODEL_GROUP_MTX_BUILD_FLAGS;
+ 
+ typedef enum BOND
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_46 = -1, /* keep the enum signed like IDO */
++#endif
++
+     BOND_BROSNAN,
+     BOND_CONNERY,
+     BOND_DALTON,
+@@ -1927,6 +2212,10 @@ typedef enum BOND
+ 
+ typedef enum MP_STAGE_SELECTED
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_47 = -1, /* keep the enum signed like IDO */
++#endif
++
+     MP_STAGE_RANDOM,
+     MP_STAGE_TEMPLE,
+     MP_STAGE_COMPLEX,
+@@ -1944,6 +2233,10 @@ typedef enum MP_STAGE_SELECTED
+ 
+ typedef enum MPMENU
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_48 = -1, /* keep the enum signed like IDO */
++#endif
++
+     MENU_GOWOC,
+     MENU_LOSSES,
+     MENU_KILLS,
+@@ -1956,6 +2249,10 @@ typedef enum MPMENU
+ 
+ typedef enum MPSCENARIOS
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_49 = -1, /* keep the enum signed like IDO */
++#endif
++
+     SCENARIO_NORMAL,
+     SCENARIO_YOLT,     // you only live twice
+     SCENARIO_TLD,      // The Living Daylights [Flag Tag]
+@@ -1969,6 +2266,10 @@ typedef enum MPSCENARIOS
+ 
+ typedef enum MUSIC_TRACKS
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_50 = -1, /* keep the enum signed like IDO */
++#endif
++
+     M_NONE,
+     M_SHORT_SOLO_DEATH,
+     M_INTRO,
+@@ -2097,6 +2398,10 @@ typedef enum MUSIC_TRACKS
+ 
+ typedef enum OPTIONS
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_51 = -1, /* keep the enum signed like IDO */
++#endif
++
+     PLAYER_OPTION_LOOK,
+     PLAYER_OPTION_AUTOAIM,
+     PLAYER_OPTION_AIM,
+@@ -2109,6 +2414,10 @@ typedef enum OPTIONS
+ 
+ typedef enum PLAYER_ID
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_52 = -1, /* keep the enum signed like IDO */
++#endif
++
+     PLAYER_1,
+     PLAYER_2,
+     PLAYER_3,
+@@ -2117,6 +2426,10 @@ typedef enum PLAYER_ID
+ 
+ typedef enum PORTALFLAGS
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_53 = -1, /* keep the enum signed like IDO */
++#endif
++
+     PORTALFLAG_DISABLED    = 0x01,
+     PORTALFLAG_SPECIAL     = 0x02
+ } PORTALFLAGS;
+@@ -2149,6 +2462,10 @@ typedef enum PORTALFLAGS
+ 
+ typedef enum RGBA_ENUM
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_54 = -1, /* keep the enum signed like IDO */
++#endif
++
+     RED,
+     GREEN,
+     BLUE,
+@@ -2158,6 +2475,10 @@ typedef enum RGBA_ENUM
+ 
+ typedef enum SFX_ID
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_55 = -1, /* keep the enum signed like IDO */
++#endif
++
+     NOTHING_SFX,
+     ROCKET_LAUNCH_SFX,
+     GLASS_SHATTERING_SFX,
+@@ -2691,6 +3012,10 @@ typedef enum SFX_ID
+ 
+ typedef enum SHOT_REGISTER
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_56 = -1, /* keep the enum signed like IDO */
++#endif
++
+     SHOT_REGISTER_TOTAL,
+     SHOT_REGISTER_HEAD,
+     SHOT_REGISTER_BODY,
+@@ -2702,6 +3027,10 @@ typedef enum SHOT_REGISTER
+ 
+ typedef enum SPEED
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_57 = -1, /* keep the enum signed like IDO */
++#endif
++
+     SPEED_WALK,
+     SPEED_RUN,
+     SPEED_SPRINT
+@@ -2709,6 +3038,10 @@ typedef enum SPEED
+ 
+ typedef enum STAGESTATUS
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_58 = -1, /* keep the enum signed like IDO */
++#endif
++
+     STAGESTATUS_LOCKED,
+     STAGESTATUS_UNLOCKED,
+     STAGESTATUS_NOTCOMPLETED,
+@@ -2717,6 +3050,10 @@ typedef enum STAGESTATUS
+ 
+ typedef enum TEXTBANK_LEVEL_INDEX
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_59 = -1, /* keep the enum signed like IDO */
++#endif
++
+     LNULL,       /* Null (unused) */
+     LAME,        /* Library (multi) */
+     LARCH,       /* Archives */
+@@ -2826,6 +3163,10 @@ char *TEXTBANK_LEVEL_INDEX_ToString[] =
+ #define GUNAMMOREASON_DAMAGE     0x08
+ 
+ typedef enum WATCH_ANIMATION_STATE_IDS {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_60 = -1, /* keep the enum signed like IDO */
++#endif
++
+     WATCH_ANIMATION_0x0,      /* Watch closed, normal play. */
+     WATCH_ANIMATION_0x1,      /* Pause initiated, lower any weapon in left hand. */
+     WATCH_ANIMATION_0x2,      /* Tilt player camera to watch angle. */
+@@ -2844,6 +3185,10 @@ typedef enum WATCH_ANIMATION_STATE_IDS {
+ 
+ typedef enum WATCH_BRIEFING_PAGE
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_61 = -1, /* keep the enum signed like IDO */
++#endif
++
+     BRIEFING_INVALID = -1,
+     BRIEFING_TITLE,
+     BRIEFING_OVERVIEW,
+@@ -2853,6 +3198,10 @@ typedef enum WATCH_BRIEFING_PAGE
+ } WATCH_BRIEFING_PAGE;
+ 
+ typedef enum AWARD {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_62 = -1, /* keep the enum signed like IDO */
++#endif
++
+ 
+     AWARD_MOSTSUICIDAL     = 0x00001,
+     AWARD_WHONEEDSAMMO     = 0x00002,
+@@ -2875,6 +3224,10 @@ typedef enum AWARD {
+ 
+ typedef enum WAYMODE
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_63 = -1, /* keep the enum signed like IDO */
++#endif
++
+     WAYMODE_0,
+     WAYMODE_1,
+     WAYMODE_2,
+@@ -2886,6 +3239,10 @@ typedef enum WAYMODE
+ 
+ typedef enum SPSEGMENT
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_64 = -1, /* keep the enum signed like IDO */
++#endif
++
+     SPSEGMENT_PHYSICAL   = 0,
+     SPSEGMENT_UNKNOWN    = 1,
+     SPSEGMENT_GETITLE    = 2,
+@@ -2900,6 +3257,10 @@ typedef enum SPSEGMENT
+ 
+ typedef enum TVCMD
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_65 = -1, /* keep the enum signed like IDO */
++#endif
++
+     TVCMD_STOPSCROLL,
+     TVCMD_SCROLLRELX,
+     TVCMD_SCROLLRELY,
+@@ -2920,6 +3281,10 @@ typedef enum TVCMD
+ 
+ enum CCRMLUT
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_66 = -1, /* keep the enum signed like IDO */
++#endif
++
+     CCRMLUT_UNKNOWN,
+     CCRMLUT_PRIMARY_ADDFOG,
+     CCRMLUT_BILLBOARD,
+@@ -2935,6 +3300,10 @@ enum CCRMLUT
+ #pragma region Object Instance Stuff
+     typedef enum BODIES
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_67 = -1, /* keep the enum signed like IDO */
++#endif
++
+         BODY_Jungle_Commando,
+         BODY_St_Petersburg_Guard,
+         BODY_Russian_Soldier,
+@@ -3026,6 +3395,10 @@ enum CCRMLUT
+     
+     typedef enum GENDER
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_68 = -1, /* keep the enum signed like IDO */
++#endif
++
+         FEMALE,
+         MALE
+     } GENDER;
+@@ -3082,13 +3455,24 @@ enum CCRMLUT
+         HEAD_COUNT        = HEAD_END - HEAD_START,         // Total number of heads
+         HEAD_MALE_COUNT   = HEAD_F_START - HEAD_START,     // Total number of usable randon male heads
+         HEAD_FEMALE_COUNT = HEAD_BOND_START - HEAD_F_START, // Total number of usable randon female heads
++#ifdef TARGET_WII
++        /* negative literals keep the enum signed under GCC (IDO enums are
++         * always int); with 0xFFFFFFFF `head >= 0` was always true */
++        HEAD_FIXED        = -1,
++        HEAD_RANDOM       = -97
++#else
+         HEAD_FIXED        = 0xFFFFFFFF,
+         HEAD_RANDOM       = 0xFFFFFF9F
++#endif
+     } HEADS;
+ 
+     //Canonical name and style "ai_destroyobj 2 : (def->obj == PROP_ELVIS_SAUCER)\n"
+     typedef enum PROP
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_69 = -1, /* keep the enum signed like IDO */
++#endif
++
+         PROP_ALARM1,              /* Beta Alarm / Default Multi Weapon                                  */
+         PROP_ALARM2,              /* Alarm                                                              */
+         PROP_EXPLOSIONBIT,        /* White Pyramid (Explosion Bit)                                      */
+@@ -3782,6 +4166,10 @@ enum CCRMLUT
+ 
+ typedef enum PROJECTILES
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_70 = -1, /* keep the enum signed like IDO */
++#endif
++
+         PROJECTILES_MAX                = 0x2E,
+         PROJECTILES_TYPE_KNIFE         = PROP_CHRKNIFE,
+         PROJECTILES_TYPE_GRENADE       = PROP_CHRGRENADE,
+@@ -3801,6 +4189,10 @@ typedef enum PROJECTILES
+     /** For use in Prop Records (Not to be confused with Object (canonical - Prop Definition) Records  which use PROPDEF (canonical Name)) */
+     typedef enum PROP_TYPE
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_71 = -1, /* keep the enum signed like IDO */
++#endif
++
+         PROP_TYPE_NUL,
+         PROP_TYPE_OBJ,
+         PROP_TYPE_DOOR,
+@@ -3834,6 +4226,10 @@ typedef enum PROJECTILES
+     /*Action Type to be performed by chr (canonical names)*/
+     typedef enum ACT_STATUS
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_72 = -1, /* keep the enum signed like IDO */
++#endif
++
+         ACT_STATUS_NONE,
+         ACT_STATUS_NORMAL,
+         ACT_STATUS_COVERWAIT,
+@@ -3910,6 +4306,10 @@ typedef enum PROJECTILES
+     /*Action Type to be performed by chr (canonical names)*/
+     typedef enum ACT_TYPE
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_73 = -1, /* keep the enum signed like IDO */
++#endif
++
+         ACT_INIT,
+         ACT_STAND,
+         ACT_KNEEL,
+@@ -3985,6 +4385,10 @@ typedef enum PROJECTILES
+ 
+     typedef enum AMMOTYPE
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_74 = -1, /* keep the enum signed like IDO */
++#endif
++
+         AMMO_NONE,
+         AMMO_9MM,
+         AMMO_9MM_2,
+@@ -4055,6 +4459,10 @@ typedef enum PROJECTILES
+ #endif
+     typedef enum HATTYPE
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_75 = -1, /* keep the enum signed like IDO */
++#endif
++
+         HATTYPE_OTHER = -1,
+         HATTYPE_BERRET,
+         HATTYPE_BIRD, //pilotka/Side cap
+@@ -4066,6 +4474,10 @@ typedef enum PROJECTILES
+     
+     typedef enum INV_ITEM_TYPE
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_76 = -1, /* keep the enum signed like IDO */
++#endif
++
+         INV_ITEM_NONE,
+         INV_ITEM_WEAPON,
+         INV_ITEM_PROP,
+@@ -4082,6 +4494,10 @@ typedef enum PROJECTILES
+      */
+      typedef enum TICKOP
+      {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_77 = -1, /* keep the enum signed like IDO */
++#endif
++
+          TICKOP_NONE,         // Default, do nothing.
+          TICKOP_FREE,         // Deregister, delist, disable and free the prop except for weapons flagged PROPSTATE_RESPAWN which begin their respawn timer instead.
+          TICKOP_DISABLE,      // Deregister, delist and disable the prop, but keep the record.
+@@ -4092,6 +4508,10 @@ typedef enum PROJECTILES
+ 
+     typedef enum ITEM_IDS
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_78 = -1, /* keep the enum signed like IDO */
++#endif
++
+         ITEM_NOTHING = -1,
+ 
+         ITEM_UNARMED,
+@@ -4282,6 +4702,10 @@ typedef enum PROJECTILES
+ 
+     typedef enum PROPDEF_TYPE
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_79 = -1, /* keep the enum signed like IDO */
++#endif
++
+         PROPDEF_NOTHING,
+         PROPDEF_DOOR,
+         PROPDEF_DOOR_SCALE,
+@@ -4399,6 +4823,10 @@ typedef enum PROJECTILES
+     */
+    typedef enum CAMERAMODE
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_80 = -1, /* keep the enum signed like IDO */
++#endif
++
+         CAMERAMODE_NONE,
+         CAMERAMODE_INTRO,
+         CAMERAMODE_FADESWIRL,
+@@ -4431,6 +4859,10 @@ typedef enum PROJECTILES
+ 
+     typedef enum INTRO_TYPE
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_81 = -1, /* keep the enum signed like IDO */
++#endif
++
+         INTROTYPE_SPAWN,
+         INTROTYPE_ITEM,
+         INTROTYPE_AMMO,
+@@ -4460,6 +4892,10 @@ typedef enum PROJECTILES
+ 
+     typedef enum INTRO_WEAPON_TYPE 
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_82 = -1, /* keep the enum signed like IDO */
++#endif
++
+         INTRO_WEAPON_TYPE_NONE,
+         INTRO_WEAPON_TYPE_PISTOL,
+         INTRO_WEAPON_TYPE_RIFLE
+@@ -4467,6 +4903,10 @@ typedef enum PROJECTILES
+     
+     typedef enum MISSION_STATE_IDS
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_83 = -1, /* keep the enum signed like IDO */
++#endif
++
+         MISSION_STATE_0,
+         MISSION_STATE_1,
+         MISSION_STATE_2,
+@@ -4490,6 +4930,10 @@ typedef enum PROJECTILES
+ 
+     typedef enum OBJECTIVESTATUS
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_84 = -1, /* keep the enum signed like IDO */
++#endif
++
+         OBJECTIVESTATUS_INCOMPLETE,
+         OBJECTIVESTATUS_COMPLETE,
+         OBJECTIVESTATUS_FAILED
+@@ -4504,6 +4948,10 @@ typedef enum PROJECTILES
+ 
+     typedef enum TANK_RUN_STATE
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_85 = -1, /* keep the enum signed like IDO */
++#endif
++
+         TANK_RUN_STATE_NOT_RUNNING,
+         TANK_RUN_STATE_STARTING,
+         TANK_RUN_STATE_RUNNING
+@@ -4514,18 +4962,30 @@ typedef enum PROJECTILES
+ #pragma region VI
+     typedef enum COLORMODE
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_86 = -1, /* keep the enum signed like IDO */
++#endif
++
+         COLORMODE_32BIT,
+         COLORMODE_16BIT
+     } COLORMODE;
+ 
+     typedef enum SCREEN_SIZE
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_87 = -1, /* keep the enum signed like IDO */
++#endif
++
+         SCREEN_SIZE_320x240,
+         SCREEN_SIZE_440x330
+     } SCREEN_SIZE;
+ 
+     typedef enum SCREEN_SIZE_OPTION
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_88 = -1, /* keep the enum signed like IDO */
++#endif
++
+         SCREEN_SIZE_FULLSCREEN,
+         SCREEN_SIZE_WIDESCREEN,
+         SCREEN_SIZE_CINEMA
+@@ -4533,6 +4993,10 @@ typedef enum PROJECTILES
+ 
+     typedef enum SCREEN_RATIO_OPTION
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_89 = -1, /* keep the enum signed like IDO */
++#endif
++
+         SCREEN_RATIO_NORMAL,
+         SCREEN_RATIO_16_9
+     } SCREEN_RATIO_OPTION;
+@@ -4540,6 +5004,10 @@ typedef enum PROJECTILES
+     //canonically MD
+     typedef enum VIDEOMODE
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_90 = -1, /* keep the enum signed like IDO */
++#endif
++
+         MD_BLACK,
+         MD_NORMAL,
+         MD_MAXIMUM,
+@@ -4552,6 +5020,10 @@ typedef enum PROJECTILES
+ 
+     typedef enum ZBUFMODE
+     {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c39bcc2c_91 = -1, /* keep the enum signed like IDO */
++#endif
++
+         ZBUF_OFF,     /* G_RM_AA_*_SURF      (no z-buffer) */
+         ZBUF_SURFACE, /* G_RM_AA_ZB_*_SURF                 */
+         ZBUF_DECAL    /* G_RM_AA_ZB_*_DECAL                */
+@@ -4729,7 +5201,7 @@ typedef enum PROJECTILES
+     )                                                      \
+     };
+ 
+-#define MODELSKELETON(NAME, NUMJOINTS, SKELSIZE) ModelSkeleton SKELETON( ## NAME ## ) = {NUMJOINTS, 0, JOINTLIST( ## NAME ## ), SKELSIZE, 0};
++#define MODELSKELETON(NAME, NUMJOINTS, SKELSIZE) ModelSkeleton SKELETON(NAME) = {NUMJOINTS, 0, JOINTLIST(NAME), SKELSIZE, 0};
+ 
+ 
+ /**
+@@ -4754,7 +5226,7 @@ typedef enum PROJECTILES
+     (                                                                                                                                        \
+         ROOTNODE             /* Never Used */                                                                                                \
+     ),                                                                                                                                       \
+-    & ## SKELETON(SKELETONNAME),                                                                                                             \
++    &SKELETON(SKELETONNAME),                                                                                                             \
+     IF_ELSE(IS_EMPTY(SWITCHES))                                                                                                              \
+     (                                                                                                                                        \
+         0                                                                                                                                    \
+@@ -4809,13 +5281,13 @@ typedef enum PROJECTILES
+ #endif
+ 
+ #define CHRFILERECORD(NAME, SCALE, OFFSET, HASHEAD, ISMALE) \
+-    {&##NAME##_header, STR(C##NAME##Z), SCALE, OFFSET, HASHEAD, ISMALE},
++    {&NAME##_header, STR(C##NAME##Z), SCALE, OFFSET, HASHEAD, ISMALE},
+ 
+-#define GUNSTATS(NAME) & ## NAME ## _stats
++#define GUNSTATS(NAME) &NAME##_stats
+ #define GUNFILERECORD(NAME, NOMODEL, STATS, UPPERTEXTID, LOWERTEXTID, POSX, POSY, POSZ, XROT, YROT, WOCTEXT, EQUIPTEXT, EQUIPX, EQUIPY, EQUIPZ) \
+-    { & ## NAME ## _header,STR(G## NAME ##Z), NOMODEL, STATS, UPPERTEXTID, LOWERTEXTID, POSX, POSY, POSZ, XROT, YROT, WOCTEXT, EQUIPTEXT, EQUIPX, EQUIPY, EQUIPZ},
++    { &NAME##_header,STR(G## NAME ##Z), NOMODEL, STATS, UPPERTEXTID, LOWERTEXTID, POSX, POSY, POSZ, XROT, YROT, WOCTEXT, EQUIPTEXT, EQUIPX, EQUIPY, EQUIPZ},
+ #define SUIT_LFRECORD(NAME, NOMODEL, STATS, UPPERTEXTID, LOWERTEXTID, POSX, POSY, POSZ, XROT, YROT, WOCTEXT, EQUIPTEXT, EQUIPX, EQUIPY, EQUIPZ) \
+-    { & ## NAME ## _header,STR(C## NAME ##Z), NOMODEL, STATS, UPPERTEXTID, LOWERTEXTID, POSX, POSY, POSZ, XROT, YROT, WOCTEXT, EQUIPTEXT, EQUIPX, EQUIPY, EQUIPZ},
++    { &NAME##_header,STR(C## NAME ##Z), NOMODEL, STATS, UPPERTEXTID, LOWERTEXTID, POSX, POSY, POSZ, XROT, YROT, WOCTEXT, EQUIPTEXT, EQUIPX, EQUIPY, EQUIPZ},
+ /**
+  * Define a New Item Record
+  * @param NAME:  Name of Model
+diff --git a/src/bondtypes.h b/src/bondtypes.h
+index 53fd4fa5..4df22e25 100644
+--- a/src/bondtypes.h
++++ b/src/bondtypes.h
+@@ -27,9 +27,6 @@
+ #include <ultra64.h>
+ #include <bondconstants.h>
+ #include "snd.h"
+-#ifndef AIPARSE
+-    #include "game/chrobjdata.h"
+-#endif
+ 
+         /**
+  * Syntax Sugar for clarification of intent
+@@ -3098,7 +3095,7 @@ typedef union
+     typedef struct CCTVRecord
+     {
+         inherits ObjectRecord;
+-        s32      pad; // lookpad
++        s32      lookpad; // shadows ObjectRecord.pad; renamed for GCC plan9 inheritance
+         Mtxf     unk84;
+         f32 unkC4;
+         f32 unkC8;
+@@ -4217,4 +4214,9 @@ struct font {
+ 	struct fontchar chars[94]; // can be 135 in PAL
+ };
+ 
++/* included last: it declares arrays of the record types defined above */
++#ifndef AIPARSE
++    #include "game/chrobjdata.h"
++#endif
++
+ #endif
+diff --git a/src/boss.c b/src/boss.c
+index bfad266f..fac974f1 100644
+--- a/src/boss.c
++++ b/src/boss.c
+@@ -338,6 +338,13 @@ void bossMainloop(void)
+         // eg, "09" = 48*10 + 57 - 528 = 9
+         g_StageNum = (((s32)(tokenFindLevel[0] * 10) + (s32)tokenFindLevel[1]) - 0x210);
+     }
++#ifdef TARGET_WII
++    {
++        /* test tour: the host may boot straight into a level */
++        extern int wii_start_level __attribute__((weak));
++        if (&wii_start_level && wii_start_level > 0) { g_StageNum = wii_start_level; wii_start_level = 0; }
++    }
++#endif
+ 
+     if (g_StageNum != LEVELID_TITLE)
+     {
+@@ -420,6 +427,19 @@ void bossMainloop(void)
+             g_CurentMaMallocValue = (s32) (strtol(tokenFind(1, "-ma"), NULL, 0) * 1024);
+         }
+ 
++#ifdef TARGET_WII
++        {
++            /* N64 sized the room heap (-ma) for 4/8 MB; HD room data on Wii
++             * is bigger (Statue Park ran out and dropped rooms).  Give the
++             * room heap extra space when the stage bank can afford it. */
++            extern int log_printf(const char *fmt, ...);
++            s32 left = mempGetBankSizeLeft(MEMPOOL_STAGE);
++            s32 extra = 512 * 1024;
++            while (extra > 0 && left < g_CurentMaMallocValue + extra + 2 * 1024 * 1024) extra -= 64 * 1024;
++            log_printf("mema: stage %d ma %d extra %d bankleft %d\n", g_StageNum, g_CurentMaMallocValue, extra, left);
++            if (extra > 0) g_CurentMaMallocValue += extra;
++        }
++#endif
+         memaReset(mempAllocBytesInBank(g_CurentMaMallocValue, MEMPOOL_STAGE), g_CurentMaMallocValue);
+         reset_play_data_ptrs();
+ 
+diff --git a/src/crash.c b/src/crash.c
+index 3a62ec19..631843f9 100644
+--- a/src/crash.c
++++ b/src/crash.c
+@@ -728,8 +728,8 @@ u32 * crashIndyGetReadBufferResourceId(void)
+  */
+ void * crashGetStackEnd(u32 sp, u32 tid)
+ {
+-    void *localStackPointers1[STACK_POINTER_COUNT] = g_StackPtrs1;
+-    void *localStackPointers2[STACK_POINTER_COUNT] = g_StackPtrs2;
++    void *localStackPointers1[STACK_POINTER_COUNT]; __builtin_memcpy(localStackPointers1, g_StackPtrs1, sizeof(localStackPointers1));
++    void *localStackPointers2[STACK_POINTER_COUNT]; __builtin_memcpy(localStackPointers2, g_StackPtrs2, sizeof(localStackPointers2));
+     void *p2;
+     void *p1;
+ 
+@@ -766,7 +766,7 @@ void * crashGetStackEnd(u32 sp, u32 tid)
+  */
+ void * crashGetStackStart(u32 sp, u32 tid)
+ {
+-    void *localStackPointers3[STACK_POINTER_COUNT] = g_StackPtrs3;
++    void *localStackPointers3[STACK_POINTER_COUNT]; __builtin_memcpy(localStackPointers3, g_StackPtrs3, sizeof(localStackPointers3));
+     void *p;
+ 
+     if ((s32)tid <= (s32)0 || (u32)tid > (u32)STACK_POINTER_COUNT)
+diff --git a/src/game/bg.c b/src/game/bg.c
+index 858c35e2..27fa6d42 100644
+--- a/src/game/bg.c
++++ b/src/game/bg.c
+@@ -39,6 +39,10 @@ typedef struct Unk80081600 {
+ } Unk80081600;
+ 
+ enum GlobalVisOpcode {
++#ifdef TARGET_WII
++    __ENUMSIGNED_61da7d75_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+     VISOP_END = 0x00,
+     VISOP_PUSH = 0x01,
+     VISOP_POP = 0x02,
+@@ -226,11 +230,13 @@ struct levelentry levelinfotable[] = {
+ u32 D_8004481C[] = {0x1000100, 0};
+ 
+ //D:80044824
+-s_specialportal specialportalarray[] = {
+-    {0x03,
+-        {0x2C,0x2E,0x32, 0x37,0x3E,0x3F,0x4E, 0x56,0x59,0x5D,0x72, 0x76,0x79,0x7A,0xFF}},
+-    {0x11,
+-        {0x00,0x3A,0xFF}}
++/* Read as a byte stream (level id, portal list, 0xFF). Written as bytes so the
++ * layout does not depend on flexible-array-in-array initialisation (IDO only). */
++u8 specialportalarray[] = {
++    0x03,
++        0x2C,0x2E,0x32, 0x37,0x3E,0x3F,0x4E, 0x56,0x59,0x5D,0x72, 0x76,0x79,0x7A,0xFF,
++    0x11,
++        0x00,0x3A,0xFF
+ };
+ 
+ /**
+@@ -335,7 +341,12 @@ void sub_GAME_7F0B37EC(void) {
+     u32 masked;
+ 
+     ptr = (u8 *)specialportalarray;
++#ifdef TARGET_WII
++    /* the N64 build relied on g_BgCurrentRoom following the table in memory */
++    end = (u8 *)specialportalarray + sizeof(specialportalarray);
++#else
+     end = (u8 *)&g_BgCurrentRoom;
++#endif
+ 
+     do {
+         if (levelentry_index == *ptr++) {
+@@ -2467,6 +2478,12 @@ void bgLoadRoomModelData(s32 roomID)
+     */
+     data = memaAlloc(allocsize);
+ 
++#ifdef TARGET_WII
++    {
++        extern int log_printf(const char *fmt, ...);
++        if (data == NULL) log_printf("bg: room %d: no memory for %d bytes (longest free %d)\n", roomID, allocsize, memaGetLongestFree());
++    }
++#endif
+     if (data == NULL) goto end;
+ 
+     if (g_BgRoomInfo[roomID].csize_point_index_binary)
+@@ -2517,6 +2534,13 @@ void bgLoadRoomModelData(s32 roomID)
+ 
+     g_BgRoomInfo[roomID].cur_room_totalsize = ((used + 0x20) & ~0xf);
+     g_BgRoomInfo[roomID].model_bin_loaded = 1;
++#ifdef TARGET_WII
++    {
++        extern int log_printf(const char *fmt, ...);
++        extern int wii_bglog;
++        if (wii_bglog) log_printf("bg: room %d loaded, %d bytes (alloc %d)\n", roomID, used, allocsize);
++    }
++#endif
+ 
+     // If wasted space is detected, shrink allocated memory block.
+     if (allocsize != ((used + 0x20) & ~0xf))
+@@ -5107,7 +5131,7 @@ s32 bgGetPortalBetweenRooms(s32 room1, s32 room2, coord3d *arg2, coord3d *arg3)
+     s32 portalIndex = -1;
+ 
+     #ifndef DEBUG
+-        #define osSyncPrintf(x)
++        #define osSyncPrintf(...)
+     #endif
+ 
+     for (i = 0; g_BgPortals[i].offset_portal != NULL; i++)
+@@ -5410,8 +5434,14 @@ void sub_GAME_7F0BA2D4(coord3d *bbmin, coord3d *bbmax, s32 *room_list, s32 *coun
+                         goto next_portal;
+                     }
+                     
++#ifdef TARGET_WII
++                    /* three separate globals each, not one coord3d */
++                    portal_min.x = *(f32 *)&D_80044904; portal_min.y = *(f32 *)&D_80044908; portal_min.z = *(f32 *)&D_8004490C;
++                    portal_max.x = *(f32 *)&D_80044910; portal_max.y = *(f32 *)&D_80044914; portal_max.z = *(f32 *)&D_80044918;
++#else
+                     portal_min = *(coord3d *) &D_80044904;
+                     portal_max = *(coord3d *) &D_80044910;
++#endif
+                     portal_pts = g_BgPortals[portal_idx].offset_portal;
+                     
+                     for (j = 0; j < portal_pts->numPoints; j++)
+diff --git a/src/game/bgroomtrans.c b/src/game/bgroomtrans.c
+index b536b88f..cba32e2e 100644
+--- a/src/game/bgroomtrans.c
++++ b/src/game/bgroomtrans.c
+@@ -170,6 +170,21 @@ void updateRoomStatusFlags(void)
+  *
+  * NTSC address 0x7F0BC85C.
+  */
++
++#ifdef TARGET_WII
++extern int wii_cam_debug;
++extern void log_printf(const char *fmt, ...);
++static s32 wii_rebuilds;
++void wii_log_room_state(void)
++{
++    if (!g_CurrentPlayer) return;
++    log_printf("room: cur %d model %d %d %d rebuilds %d\n", (int)g_CurrentPlayer->curRoomIndex,
++               (int)g_CurrentPlayer->current_model_pos.f[0], (int)g_CurrentPlayer->current_model_pos.f[1],
++               (int)g_CurrentPlayer->current_model_pos.f[2], (int)wii_rebuilds);
++    wii_rebuilds = 0;
++}
++#endif
++
+ s32 setupRoomTransformationMatrix(s32 room)
+ {
+     s32 mtx;
+@@ -203,6 +218,9 @@ s32 setupRoomTransformationMatrix(s32 room)
+         return mtx;
+     }
+ 
++#ifdef TARGET_WII
++    wii_rebuilds++;
++#endif
+     roomOwners[mtx] = g_CurrentPlayer->curRoomIndex;
+ 
+     matrix_4x4_set_identity(&roomTransformMatrix);
+@@ -233,6 +251,23 @@ Gfx * applyRoomMatrixToDisplayList(Gfx *gdl,int roomID)
+     s32 roomIndex;
+ 
+     roomIndex = setupRoomTransformationMatrix(roomID);
++#ifdef TARGET_WII
++    {
++        /* roomMatrices is one persistent buffer, rebuilt relative to the player
++         * whenever he enters another room. The display list of the frame being
++         * rendered still points at it while the game already builds the next
++         * frame, so a room change made the whole world jump for one frame.
++         * Give every frame its own copy in the double-buffered dyn memory. */
++        extern Mtx *dynAllocateMatrix(void);
++        extern s32 dynGetFreeVtx(void);
++        if (dynGetFreeVtx() > 0x2000) {
++            Mtx *copy = dynAllocateMatrix();
++            *copy = roomMatrices[roomIndex];
++            gSPMatrix(gdl++, copy, G_MTX_MODELVIEW|G_MTX_LOAD|G_MTX_NOPUSH);
++            return gdl;
++        }
++    }
++#endif
+     gSPMatrix(gdl++, &roomMatrices[roomIndex], G_MTX_MODELVIEW|G_MTX_LOAD|G_MTX_NOPUSH);
+     return gdl;
+ }
+diff --git a/src/game/blood_animation.c b/src/game/blood_animation.c
+index 3fc956aa..8a8ce47b 100644
+--- a/src/game/blood_animation.c
++++ b/src/game/blood_animation.c
+@@ -193,7 +193,14 @@ u8 die_blood_image_1[] = {
+    0xE5, 0xE5, 0xE5, 0xE5
+ };
+ 
++#ifdef TARGET_WII
++/* The original relies on die_blood_image_end being linked directly after the
++ * array; GCC puts a zero-initialised byte in .bss, so the decoder ran past
++ * the data and its 0xFF/0x00 output trashed the gun barrel buffer. */
++#define die_blood_image_end (die_blood_image_1[sizeof(die_blood_image_1)])
++#else
+ u8 die_blood_image_end = 0;
++#endif
+ 
+ Gfx *clear_framebuffer_black(Gfx *gdl) 
+ {
+diff --git a/src/game/bondview2.c b/src/game/bondview2.c
+index 677ea82b..2faeff6b 100644
+--- a/src/game/bondview2.c
++++ b/src/game/bondview2.c
+@@ -1064,7 +1064,11 @@ void bondviewCalcIntroSwirlCamera(s32 index, f32 time, coord3d *pos, coord3d *lo
+ {
+     struct SetupIntroSwirl *base;
+     struct SetupIntroSwirl *loopbase;
++#ifdef TARGET_WII
++    f32 pointbuf[12]; /* spline reads [9..11] */
++#else
+     f32 pointbuf[10];
++#endif
+     struct SetupIntroSwirl *swirl;
+     f32 frac;
+     f32 *dst;
+@@ -1372,10 +1376,18 @@ void bondviewFrozenCameraTick(u16 buttons, u16 oldbuttons, struct coord3d *pos,
+         }
+ 
+         // Fade player body from opaque to transparent just before the player takes control.
++#ifdef TARGET_WII
++        /* fade the player out before the camera swings round to the face */
++        if ((sp30 < 80.0f) && ((sp30 + g_GlobalTimerDelta) >= 80.0f))
++        {
++            currentPlayerStartChrFade(24.0f, 0.0f);
++        }
++#else
+         if ((sp30 < 30.0f) && ((sp30 + g_GlobalTimerDelta) >= 30.0f))
+         {
+             currentPlayerStartChrFade(30.0f, 0.0f);
+         }
++#endif
+ 
+         if (camera_fade_active != 0)
+         {
+@@ -7562,8 +7574,12 @@ void MoveBond(s8 stick_x, s8 stick_y, u16 buttons, u16 oldbuttons)
+                         if (sp6C->actiontype == ACT_DIE)
+                         {
+ #if defined(VERSION_US)
++#ifdef TARGET_WII
++                            if ((s32)(sp6C->chrflags << 7) >= 0) /* IDO enums are signed */
++#else
+                             if ((sp6C->chrflags << 7) >= 0)
+ #endif
++#endif
+ #if defined(VERSION_JP) || defined(VERSION_EU)
+                             if ((sp6C->chrflags << 7) >= 0 && lvlGetControlsLockedFlag() == 0)
+ #endif
+@@ -8421,6 +8437,11 @@ Gfx *bondviewRenderWatch(Gfx *gdl)
+     perspmtx = dynAllocateMatrix();
+ #if defined(VERSION_EU)
+     guPerspective(perspmtx, &perspNorm, g_CurrentPlayer->zoominfovy, 1.4005603f, 10.0f, 300.0f, 1.0f);
++#elif defined(TARGET_WII)
++    /* first-person gun: keep its shape on an anamorphic 16:9 picture */
++    guPerspective(perspmtx, &perspNorm, g_CurrentPlayer->zoominfovy,
++                  get_screen_ratio() == SCREEN_RATIO_16_9 ? 1.4545455f * (16.0f / 9.0f) / (4.0f / 3.0f) : 1.4545455f,
++                  10.0f, 300.0f, 1.0f);
+ #else
+     guPerspective(perspmtx, &perspNorm, g_CurrentPlayer->zoominfovy, 1.4545455f, 10.0f, 300.0f, 1.0f);
+ #endif
+diff --git a/src/game/cheat.h b/src/game/cheat.h
+index e752d7a6..eb33cc5c 100644
+--- a/src/game/cheat.h
++++ b/src/game/cheat.h
+@@ -6,6 +6,10 @@
+ #define CHEAT_INPUT_BUFFER_SIZE    20
+ 
+ enum CHEAT_MASK {
++#ifdef TARGET_WII
++    __ENUMSIGNED_987177c1_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+     CHEAT_MASK_0 = 0,
+ 
+     /**
+diff --git a/src/game/chr.c b/src/game/chr.c
+index 50544ece..6cb7c07a 100644
+--- a/src/game/chr.c
++++ b/src/game/chr.c
+@@ -792,6 +792,21 @@ struct anim_group_info *ptr_doubles_firing_animation_groups[] = {
+     &ptr_doubles_firing_animation_group1
+ };
+ 
++#ifdef TARGET_WII
++/* group1 has no terminator: the original relies on groupA following it in
++ * memory (group1 resolves both entries). Pin that layout explicitly. */
++struct weapon_firing_animation_table crouched_rifle_firing_animation_group1_and_A[] = {
++    { PTR_ANIM_fire_kneel_right_leg, 27.0, 0, 0, 0, -1.0, 35.0, 75.0, -1.0, -1.0, 31.0, 75.0, 0.87266463, -0.69813174, 0.90757126, -0.69813174, 1.5, 1.5 },
++    { PTR_ANIM_fire_kneel_left_leg, 24.0, 0, 0, 0, -1.0, 46.0, 98.0, -1.0, -1.0, 41.0, 98.0, 0.87266463, -0.52359879, 1.134464, -0.69813174, 1.6, 1.6 },
++    {0, 0.0, 0, 0, 0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}
++};
++extern struct weapon_firing_animation_table crouched_rifle_firing_animation_group1[];
++extern struct weapon_firing_animation_table crouched_rifle_firing_animation_groupA[];
++__asm__(".globl crouched_rifle_firing_animation_group1\n"
++        ".set crouched_rifle_firing_animation_group1, crouched_rifle_firing_animation_group1_and_A\n"
++        ".globl crouched_rifle_firing_animation_groupA\n"
++        ".set crouched_rifle_firing_animation_groupA, crouched_rifle_firing_animation_group1_and_A + 0x48\n");
++#else
+ struct weapon_firing_animation_table crouched_rifle_firing_animation_group1[] = {
+     { PTR_ANIM_fire_kneel_right_leg, 27.0, 0, 0, 0, -1.0, 35.0, 75.0, -1.0, -1.0, 31.0, 75.0, 0.87266463, -0.69813174, 0.90757126, -0.69813174, 1.5, 1.5 },
+ };
+@@ -800,6 +815,7 @@ struct weapon_firing_animation_table crouched_rifle_firing_animation_groupA[] =
+     { PTR_ANIM_fire_kneel_left_leg, 24.0, 0, 0, 0, -1.0, 46.0, 98.0, -1.0, -1.0, 41.0, 98.0, 0.87266463, -0.52359879, 1.134464, -0.69813174, 1.6, 1.6 },
+     {0, 0.0, 0, 0, 0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}
+ };
++#endif
+ 
+ struct anim_group_info ptr_crouched_rifle_firing_animation_group1 = { &crouched_rifle_firing_animation_group1, -1 };
+ 
+diff --git a/src/game/chraction.c b/src/game/chraction.c
+index efe9d514..3206bef2 100644
+--- a/src/game/chraction.c
++++ b/src/game/chraction.c
+@@ -2482,7 +2482,7 @@ bool handles_shot_actors(ChrRecord *self, s32 hitpart, coord3d *vector, s32 weap
+         }
+         else //steel helmate - ricochet
+         {
+-            s16 mrs[3] = metal_ricochet_SFX;
++            s16 mrs[3]; __builtin_memcpy(mrs, metal_ricochet_SFX, sizeof(mrs));
+             ALSoundState * p = sndPlaySfx((struct ALBankAlt_s *)g_musicSfxBufferPtr, mrs[randomGetNext() % 3U], NULL);
+             chrobjSndCreatePostEventDefault(p, &self->prop->pos);
+         }
+diff --git a/src/game/chrai.c b/src/game/chrai.c
+index e7ee9d2b..458e35a4 100644
+--- a/src/game/chrai.c
++++ b/src/game/chrai.c
+@@ -1355,7 +1355,7 @@ void                   ai(PropDefHeaderRecord *Entityp, PROP_TYPE EntityType)
+                 {
+                     AiHitChrWithItemRecord *ai  = AiListp + Offset;
+                     ChrRecord              *chr = chrFindById(ChrEntityp, ai->CHR_NUM);
+-                    vec3d                   vec = New_Vector();
++                    vec3d                   vec = New_Vector(,,);
+ 
+                     if (chr && chr->prop)
+                     {
+@@ -1375,7 +1375,7 @@ void                   ai(PropDefHeaderRecord *Entityp, PROP_TYPE EntityType)
+                     {
+                         PropRecord      *prop = chrGetEquippedWeaponPropWithCheck(chr1, GUNRIGHT);
+                         WeaponObjRecord *weapon;
+-                        vec3d            vec = New_Vector();
++                        vec3d            vec = New_Vector(,,);
+ 
+                         if (!prop) // not Right hand? try left
+                         {
+@@ -4488,7 +4488,7 @@ void                   ai(PropDefHeaderRecord *Entityp, PROP_TYPE EntityType)
+                 }
+                 case AI_GasLeakAndFadeFog:
+                 {
+-                    coord3d emitPos = New_Coord3d();
++                    coord3d emitPos = New_Coord3d(,,);
+                     init_trigger_toxic_gas_effect(&emitPos);
+                     Offset += sizeof(AiGasLeakAndFadeFogRecord);
+                     break;
+diff --git a/src/game/chraidata.c b/src/game/chraidata.c
+index 1e9f186d..0dba0571 100644
+--- a/src/game/chraidata.c
++++ b/src/game/chraidata.c
+@@ -21,6 +21,10 @@
+ /*private enum, only accessible from within this file */
+ static enum lbl
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_69744db4_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+     lblZero,
+     lblLoop,
+     lblDone,
+diff --git a/src/game/chrprop.c b/src/game/chrprop.c
+index 67c901c6..46220398 100644
+--- a/src/game/chrprop.c
++++ b/src/game/chrprop.c
+@@ -467,7 +467,7 @@ Gfx *chrpropsRenderPass(Gfx *gdl, s32 roomid, s32 renderpass)
+     s32 i;
+     s32* rp;
+     s32 unused2;
+-    s32 sp48[PROPRECORD_STAN_ROOM_LEN];
++    s32 sp48[PROPRECORD_STAN_ROOM_LEN + 1];
+     s32 unused3;
+     s32 unused4;
+ 
+@@ -1995,7 +1995,13 @@ void chraiGetPropRoomIds(PropRecord *self, s32 *roomids)
+     }
+     else
+     {
++#ifdef TARGET_WII
++        /* rooms[] may be full with no 0xff terminator; callers only have room
++         * for PROPRECORD_STAN_ROOM_LEN ids + the -1 (IDO padding absorbed more) */
++        for (i=0; i < PROPRECORD_STAN_ROOM_LEN && self->rooms[i] != 0xff; i++)
++#else
+         for (i=0; self->rooms[i] != 0xff; i++)
++#endif
+         {
+             roomids[i] = self->rooms[i];
+         }
+@@ -3475,7 +3481,11 @@ void sub_GAME_7F03ECC0(f32 x1, f32 x2, f32 y1, f32 y2, f32 z1, f32 z2, Mtxf *m,
+     s32 maxxi = 0;
+     s32 minzi;
+     s32 maxzi = 0;
++#ifdef TARGET_WII
++    s32 rem[8]; /* up to 7 entries when extreme points coincide */
++#else
+     s32 rem[4];
++#endif
+     s32 cnt;
+     f64 x1d = x1;
+     f64 x2d = x2;
+diff --git a/src/game/cleanplayersound.c b/src/game/cleanplayersound.c
+index 6ed085ea..53e6d217 100644
+--- a/src/game/cleanplayersound.c
++++ b/src/game/cleanplayersound.c
+@@ -11,6 +11,9 @@ void cleanupplayersoundrelated(void)
+ 
+     for (i = 0; i < getPlayerCount(); i++)
+     {
++#ifdef TARGET_WII
++        if (g_playerPointers[i] == NULL) continue; /* title stage has no players */
++#endif
+         for (j = 0; j < 2; j++)
+         {
+             struct hand *hand = &g_playerPointers[i]->hands[j];
+diff --git a/src/game/deb_loadallmodels.c b/src/game/deb_loadallmodels.c
+index fca63aa9..eb17430c 100644
+--- a/src/game/deb_loadallmodels.c
++++ b/src/game/deb_loadallmodels.c
+@@ -11,7 +11,7 @@
+ #include <macro.h>
+ 
+ #ifndef DEBUG
+-    #define osSyncPrintf()
++    #define osSyncPrintf(...)
+ #endif
+ 
+ //i belong in a header, probably to another file
+diff --git a/src/game/debug_camera.c b/src/game/debug_camera.c
+index 0379498e..dc8e7c8b 100644
+--- a/src/game/debug_camera.c
++++ b/src/game/debug_camera.c
+@@ -8,7 +8,7 @@
+ #include "fr.h"
+ 
+ #ifndef DEBUG
+-    #define osSyncPrintf()
++    #define osSyncPrintf(...)
+ #endif
+ 
+ // bss
+diff --git a/src/game/debugmenu_handler.c b/src/game/debugmenu_handler.c
+index 0d0150c7..be81f9ff 100644
+--- a/src/game/debugmenu_handler.c
++++ b/src/game/debugmenu_handler.c
+@@ -5,7 +5,7 @@
+ #include <fr.h>
+ 
+ #ifndef DEBUG
+-    #define osSyncPrintf()
++    #define osSyncPrintf(...)
+ #endif
+ #if defined(LEFTOVERDEBUG)
+ 
+diff --git a/src/game/decompress.c b/src/game/decompress.c
+index 2924c75f..6bb1914e 100644
+--- a/src/game/decompress.c
++++ b/src/game/decompress.c
+@@ -29,8 +29,20 @@ struct aaa {
+ };
+ 
+ 
++#ifdef TARGET_WII
++/* Callers pass a single struct huft on their stack as the base of the
++ * Huffman table area; inflate grows it far upwards into the callers' frames
++ * (on the N64 that spilled into the unused bottom of the next thread's
++ * stack). Use a dedicated scratch area instead. Not reentrant, like the
++ * rz_* globals it goes with. */
++static u64 wii_huft_scratch[0x8000 / sizeof(u64)];
++#endif
++
+ u32 decompressdata(u8 *src, u8 *dst, struct huft *huffman_table)
+ {
++#ifdef TARGET_WII
++  huffman_table = (struct huft *)wii_huft_scratch;
++#endif
+   s32 header_check;
+   struct aaa *p = &rz_header_bytes;
+   struct aaa *header_alias;
+diff --git a/src/game/file2.c b/src/game/file2.c
+index 004247dc..5d651c49 100644
+--- a/src/game/file2.c
++++ b/src/game/file2.c
+@@ -531,6 +531,13 @@ void fileValidateSaves(void)
+                 checksumOK2 = FALSE;
+             }
+ 
++#ifdef TARGET_WII
++            {
++                extern void log_printf(const char *, ...);
++                log_printf("save: slot %d %s (map %02x, flags %08x)\n", (int)i, checksumOK2 ? "ok" : "ongeldig -> reset",
++                           saves[i].completion_bitflags, *(u32 *)&saves[i].completion_bitflags);
++            }
++#endif
+             if (!checksumOK2)
+             {
+                 fileResetSave(&saves[i]);
+diff --git a/src/game/frametiming.c b/src/game/frametiming.c
+index cb8e24a3..dc6c2a6d 100644
+--- a/src/game/frametiming.c
++++ b/src/game/frametiming.c
+@@ -72,6 +72,11 @@ void updateFrameCounters(s32 deltaFrames)
+  * Waits until the appropriate time has passed before updating the frame counters.
+  * This function effectively controls the frame rate by waiting for the next tick.
+  */
++#ifdef TARGET_WII
++/* game logic was tuned for 15-30 fps: cap at 30 (2 VI ticks) unless the
++ * player opts into 60 with sd:/apps/ge007/60fps (set by the host) */
++s32 wii_min_frames = 2;
++#endif
+ void waitForNextFrame(void) //maybe WaitForTick
+ {
+   u32 nextFrameTime; //next frame time?
+@@ -82,7 +87,13 @@ void waitForNextFrame(void) //maybe WaitForTick
+     #else
+     nextFrameTime = ((osGetCount() - copy_of_osgetcount_value_1) + 387937) / 775875; //current time + 1/5
+     #endif
++#ifdef TARGET_WII
++  /* a hard cap: wait whole VI ticks (minus ~1 ms slack), not the rounded count */
++  } while (nextFrameTime < frameDelay ||
++           (osGetCount() - copy_of_osgetcount_value_1) < (u32)wii_min_frames * 775875u - 46000u);
++#else
+   } while (nextFrameTime < frameDelay);
++#endif
+ 
+   frameDelay = 1;
+   updateFrameCounters(nextFrameTime);
+diff --git a/src/game/front.c b/src/game/front.c
+index 0ac962f2..7eef6c91 100644
+--- a/src/game/front.c
++++ b/src/game/front.c
+@@ -1512,7 +1512,13 @@ Gfx *constructor_menu00_legalscreen(Gfx *DL)
+     
+     DL = clear_framebuffer_black(DL);
+     
+-    matrix_4x4_set_lookat_target(&lookatmtx, 0.0f, 0.0f, 4000.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, legal_text_ptr->v_pos * 0.0f);
++    matrix_4x4_set_lookat_target(&lookatmtx, 0.0f, 0.0f, 4000.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f,
++#ifdef TARGET_WII
++        0.0f /* original reads an uninitialised pointer and multiplies by 0 */
++#else
++        legal_text_ptr->v_pos * 0.0f
++#endif
++        );
+     
+     renderdata.basemtx = &lookatmtx;
+     renderdata.mtxlist = (Mtxf *) dynAllocate(logoinst->obj->numMatrices << 6);
+@@ -1540,7 +1546,11 @@ Gfx *constructor_menu00_legalscreen(Gfx *DL)
+     DL = microcode_constructor(DL);
+     
+     legal_text_ptr = legalpage_text_array;
++#ifdef TARGET_WII
++    legal_text_end = legalpage_text_array + sizeof(legalpage_text_array) / sizeof(legalpage_text_array[0]);
++#else
+     legal_text_end = (struct legal_screen_text *)&legalscreen_MRD;
++#endif
+     
+     do
+     {
+@@ -2512,7 +2522,11 @@ Gfx *constructor_menu05_fileselect(Gfx *DL)
+ 
+     for (foldernum = FOLDER1; foldernum < MAX_FOLDER_COUNT; foldernum++)
+     {
++#ifdef TARGET_WII
++        char difficultytext[16]; /* "00 Agent\n" overran [4] */
++#else
+         char difficultytext[4]; // spD0
++#endif
+         char missiontext[18];   // spBC: "Mission <chapter>.<part>\n"
+         s32 padding3;
+         struct coord3d * folderworldpos;
+@@ -3348,6 +3362,9 @@ Gfx *constructor_menu07_missionsel(Gfx *DL)
+ 
+     DL = frontAddPreviousTabText(DL);
+     DL = frontDrawCursor(DL);
++#ifdef TARGET_WII
++    return DL;
++#endif
+ }
+ 
+ 
+@@ -7363,6 +7380,9 @@ Gfx *constructor_menu0D_missioncomplete(Gfx *DL)
+     DL = frontAddNextTabText(DL);
+     DL = frontAddPreviousTabText(DL);
+     DL = frontDrawCursor(DL);
++#ifdef TARGET_WII
++    return DL;
++#endif
+ }
+ 
+ 
+diff --git a/src/game/gun.c b/src/game/gun.c
+index 79e69c8a..0862bac5 100644
+--- a/src/game/gun.c
++++ b/src/game/gun.c
+@@ -364,13 +364,21 @@ Vtx D_80035C98 = {0, 0, 0, 0, 0, 0, 0xff, 0xff, 0xff, 0xff };
+ coord3d D_80035CA8 = { 0.0f, 0.0f, 0.0f };
+ //D:80035CB4
+ coord3d D_80035CB4 = { 0.0f, 0.0f, 0.0f };
++#ifdef TARGET_WII
++/* D_80035CC0 + D_80035CC4[15] are one ModelRenderData template read as
++ * *(ModelRenderData *)&D_80035CC0 (first-person gun); keep them as one object */
++u32 D_80035CC0[16] __attribute__((aligned(8))) = { 0, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
++#else
+ //D:80035CC0
+ u32 D_80035CC0 = 0;
++#endif
+ 
+ 
+ 
+ //D:80035CC4
++#ifndef TARGET_WII
+ u32 D_80035CC4[] =                      { 1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,           0,  0};
++#endif
+ /* ModelRenderData D_8002CCBC = {NULL,
+                                 TRUE,
+                                 0x00000003,
+diff --git a/src/game/gunfire.c b/src/game/gunfire.c
+index e9a970f1..072d08ef 100644
+--- a/src/game/gunfire.c
++++ b/src/game/gunfire.c
+@@ -66,10 +66,17 @@ extern coord3d D_80035C88;
+ extern Vtx D_80035C98;
+ extern coord3d D_80035CA8;
+ extern coord3d D_80035CB4;
++#ifdef TARGET_WII
++extern u32 D_80035CC0[16];
++#else
+ extern u32 D_80035CC0;
++#endif
+ extern u32 D_80035D00;
+ extern u32 D_80035D04[];
+ extern u32 D_80035EA4;
++#ifdef TARGET_WII
++extern u32 D_80035EA8, D_80035EAC;
++#endif
+ extern u32 watchControllerButtonBases[];
+ extern GunModelFileRecord gitem_structs[];
+ extern struct gun_trigger_state g_ZeroTriggerState;
+@@ -5037,7 +5044,11 @@ void sub_GAME_7F068508(GUNHAND handnum, f32 floor_y_pos)
+         return;
+     }
+  
++#ifdef TARGET_WII
++    rot.x = *(f32 *)&D_80035EA4; rot.y = *(f32 *)&D_80035EA8; rot.z = *(f32 *)&D_80035EAC;
++#else
+     rot = *((coord3d *) (&D_80035EA4));
++#endif
+     casing->floor_y_pos = floor_y_pos;
+  
+     if (((((weaponid == ITEM_WPPK) || (weaponid == ITEM_WPPKSIL)) || (weaponid == ITEM_TT33)) || (weaponid == ITEM_SILVERWPPK)) || (weaponid == ITEM_GOLDWPPK))
+@@ -5354,7 +5365,11 @@ void sub_GAME_7F068508(GUNHAND handnum, f32 floor_y_pos)
+         return;
+     }
+  
++#ifdef TARGET_WII
++    rot.x = *(f32 *)&D_80035EA4; rot.y = *(f32 *)&D_80035EA8; rot.z = *(f32 *)&D_80035EAC;
++#else
+     rot = *((coord3d *) (&D_80035EA4));
++#endif
+     casing->floor_y_pos = floor_y_pos;
+  
+     if (((((weaponid == ITEM_WPPK) || (weaponid == ITEM_WPPKSIL)) || (weaponid == ITEM_TT33)) || (weaponid == ITEM_SILVERWPPK)) || (weaponid == ITEM_GOLDWPPK))
+@@ -5849,7 +5864,11 @@ Gfx *microcode_generation_ammo_related(Gfx *gdl, struct sImageTableEntry *tconfi
+  */
+ Gfx *set_rgba_redirect_generate_microcode(Gfx *gdl, sImageTableEntry *tconfig, f32 x, f32 y, f32 arg4, s32 arg5, f32 arg6, s32 arg7)
+ {
++#ifdef TARGET_WII
++    return microcode_generation_ammo_related(gdl, tconfig, x, y, arg4, arg5, arg6, arg7, 0xff, 0xff, 0xff, 0xff);
++#else
+     microcode_generation_ammo_related(gdl, tconfig, x, y, arg4, arg5, arg6, arg7, 0xff, 0xff, 0xff, 0xff);
++#endif
+ }
+ 
+ 
+diff --git a/src/game/image.c b/src/game/image.c
+index a29470fd..b90cdd64 100644
+--- a/src/game/image.c
++++ b/src/game/image.c
+@@ -11,6 +11,12 @@
+ #define TEX_ALPHA_WEIGHT 961
+ 
+ // bss
++#ifdef TARGET_WII
++/* The four words below are really one struct texpool (start/end/leftpos/
++ * rightpos) reached through &ptr_texture_alloc_start; GCC does not keep
++ * separate globals adjacent, so reserve the whole struct here. */
++struct texpool *ptr_texture_alloc_start[4] __attribute__((aligned(8)));
++#else
+ //8008C720
+ struct texpool *ptr_texture_alloc_start;
+ //8008C724
+@@ -19,6 +25,7 @@ s32 ptr_texture_alloc_end;
+ s32 ptr_next_available_space;
+ //8008C72C
+ s32 ptr_last_entry_facemapping;
++#endif
+ //8008C730
+ struct texcacheitem g_TexCacheItems[150];
+ //8008D090
+diff --git a/src/game/image.h b/src/game/image.h
+index f9f01738..ee43d88f 100644
+--- a/src/game/image.h
++++ b/src/game/image.h
+@@ -70,7 +70,11 @@ struct texcacheitem {
+ };
+ 
+ extern struct texcacheitem g_TexCacheItems[];
++#ifdef TARGET_WII
++extern struct texpool *ptr_texture_alloc_start[4];
++#else
+ extern struct texpool *ptr_texture_alloc_start;
++#endif
+ extern struct image_entry g_Textures[];
+ extern s32 g_TexCacheCount;
+ extern u32 bytes;
+diff --git a/src/game/indy_commands.h b/src/game/indy_commands.h
+index 87e51e1e..9118a76a 100644
+--- a/src/game/indy_commands.h
++++ b/src/game/indy_commands.h
+@@ -5,6 +5,10 @@
+ #define INDYMAGIC 0x9abf1623
+ 
+ typedef enum INDYCMDTYPE {
++#ifdef TARGET_WII
++    __ENUMSIGNED_d786823a_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+     INDY_INIT=0,
+     INDY_STARTCMDSEQ=1,
+     INDY_ENDCMDSEQ=2,
+diff --git a/src/game/initexplosioncasing.c b/src/game/initexplosioncasing.c
+index b2ab5a83..0196aa3c 100644
+--- a/src/game/initexplosioncasing.c
++++ b/src/game/initexplosioncasing.c
+@@ -4,7 +4,7 @@
+ #include "explosion.h"
+ 
+ #ifndef DEBUG
+-    #define osSyncPrintf()
++    #define osSyncPrintf(...)
+ #endif
+ 
+ void alloc_explosion_smoke_casing_scorch_impact_buffers(void)
+diff --git a/src/game/initpathtablelinks.c b/src/game/initpathtablelinks.c
+index 9f9f4973..f6634f61 100644
+--- a/src/game/initpathtablelinks.c
++++ b/src/game/initpathtablelinks.c
+@@ -135,13 +135,18 @@ void init_path_table_links(void)
+             s32 reverseIndex;
+             s32 waypointNum;
+             waygroup *validationGroupCursors[1];
++#ifdef TARGET_WII
++#define VGC_SLOT validationGroupCursors[0] /* [-3] is a stack-slot hack for IDO; UB (trap) in GCC */
++#else
++#define VGC_SLOT validationGroupCursors[-3]
++#endif
+ 
+             validationGroupIndex = 0;
+             validationGroup = groups;
+ 
+             if (validationGroup->neighbours != NULL)
+             {
+-                validationGroupCursors[-3] = groups;
++                VGC_SLOT = groups;
+ 
+                 do
+                 {
+@@ -231,10 +236,10 @@ void init_path_table_links(void)
+                     }
+  
+                     validationGroupIndex++;
+-                    validationGroupCursors[-3]++;
+-                    validationGroup = validationGroupCursors[-3];
++                    VGC_SLOT++;
++                    validationGroup = VGC_SLOT;
+                 }
+-                while (validationGroupCursors[-3]->neighbours != NULL);
++                while (VGC_SLOT->neighbours != NULL);
+             }
+         }
+         if ((waypoints != NULL) && (groups != NULL))
+diff --git a/src/game/mp_music.c b/src/game/mp_music.c
+index 7ff51182..726a3d51 100644
+--- a/src/game/mp_music.c
++++ b/src/game/mp_music.c
+@@ -35,7 +35,11 @@ s32 mission_state = MISSION_STATE_0;
+ 
+ u16 sub_GAME_7F0C0BF0(void)
+ {
++#ifdef TARGET_WII
++    return get_mTrack2Vol();
++#else
+     get_mTrack2Vol();
++#endif
+ }
+ 
+ u16 sub_GAME_7F0C0C10(void)
+diff --git a/src/game/mpmenu.c b/src/game/mpmenu.c
+index 1e60719a..3a034b6e 100644
+--- a/src/game/mpmenu.c
++++ b/src/game/mpmenu.c
+@@ -1061,7 +1061,11 @@ Gfx *mp_watch_menu_display(Gfx *gdl)
+     s32 m;
+     s32 h1;
+     s32 h2;
++#ifdef TARGET_WII
++    char rankbuffer[16];
++#else
+     char rankbuffer[4];
++#endif
+     s32 two_player_x_offset;
+     char *text;
+     s32 scores[4];
+diff --git a/src/game/mpmenu.h b/src/game/mpmenu.h
+index d797d1f1..fe5016cb 100644
+--- a/src/game/mpmenu.h
++++ b/src/game/mpmenu.h
+@@ -3,6 +3,10 @@
+ #include <ultra64.h>
+ 
+ typedef enum TEXTCOLORS {
++#ifdef TARGET_WII
++    __ENUMSIGNED_dc96ffa9_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+     GREEN_NORMAL=0,
+     GREEN_HIGHLIGHT,
+     RED_NORMAL,
+diff --git a/src/game/ob.c b/src/game/ob.c
+index 11caf314..56b55dfe 100644
+--- a/src/game/ob.c
++++ b/src/game/ob.c
+@@ -381,7 +381,7 @@ void obBlankResourcesInBank5(void) {
+ 
+ 
+ 
+-s32 fileGetIndex(u8 *resname)
++s32 fileGetIndex(char *resname)
+ {
+     s32 i;
+     s32 stack;
+diff --git a/src/game/ob.h b/src/game/ob.h
+index 50989180..78f6dbce 100644
+--- a/src/game/ob.h
++++ b/src/game/ob.h
+@@ -22,6 +22,10 @@ typedef struct fileentry
+ 
+ typedef enum FILELOADMETHOD
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_02a9becb_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+     FILELOADMETHOD_EXTRAMEM,
+     FILELOADMETHOD_DEFAULT,
+     FILELOADMETHOD_UNK2
+diff --git a/src/game/objecthandler.c b/src/game/objecthandler.c
+index ef7a5bd2..93843f6a 100644
+--- a/src/game/objecthandler.c
++++ b/src/game/objecthandler.c
+@@ -4,6 +4,15 @@
+ #include "model.h"
+ 
+ // bss
++#ifdef TARGET_WII
++/* The original declares the 600-entry ModelHitEntry pool (600 * 0x14 bytes) as
++ * a run of unrelated labels that IDO laid out back to back.  GCC reorders BSS,
++ * so the free-list init wrote past g_ModelHitEntries[0xC] into other globals
++ * (g_playerPointers).  Use one real pool; the penultimate label is entry 598. */
++char g_ModelHitEntries[600 * 0x14] __attribute__((aligned(8)));
++__asm__(".globl g_ModelHitEntriesPenultimate\n"
++        ".set g_ModelHitEntriesPenultimate, g_ModelHitEntries + 598 * 0x14\n");
++#else
+ //CODE.bss:80076A50
+ char g_ModelHitEntries[0xC];
+ //CODE.bss:80076A5C
+@@ -50,6 +59,7 @@ char dword_CODE_bss_80076ADF;
+ char dword_CODE_bss_80076AE0[0x2E28];
+ //CODE.bss:80079908
+ char g_ModelHitEntriesPenultimate[0x28];
++#endif
+ 
+ //CODE.bss:80079930
+ struct AnimModelSlot *g_AnimModelSlots;
+diff --git a/src/game/options.c b/src/game/options.c
+index a38897e9..c5ab0c90 100644
+--- a/src/game/options.c
++++ b/src/game/options.c
+@@ -533,10 +533,19 @@ void cur_player_set_screen_setting(u32 param_1)
+     game_options_entries[PLAYER_OPTION_SCREEN].current_value = param_1;
+ }
+ 
++#ifdef TARGET_WII
++extern int wii_widescreen; /* Wii system setting: TV is 16:9 (anamorphic output) */
+ SCREEN_RATIO_OPTION get_screen_ratio(void)
+ {
++    if (wii_widescreen) return SCREEN_RATIO_16_9;
+     return game_options_entries[PLAYER_OPTION_RATIO].current_value;
+ }
++#else
++SCREEN_RATIO_OPTION get_screen_ratio(void)
++{
++    return game_options_entries[PLAYER_OPTION_RATIO].current_value;
++}
++#endif
+ 
+ void set_screen_ratio(SCREEN_RATIO_OPTION ratio_option)
+ {
+diff --git a/src/game/options.h b/src/game/options.h
+index cbae4731..81900673 100644
+--- a/src/game/options.h
++++ b/src/game/options.h
+@@ -73,6 +73,10 @@
+ #define WATCH_SCREEN_SELECT_RECTANGLE_HSTEP (WATCH_SCREEN_SELECT_RECTANGLE_WIDTH + WATCH_SCREEN_SELECT_SPACER_WIDTH)
+ 
+ typedef enum WATCH_INDEX {
++#ifdef TARGET_WII
++    __ENUMSIGNED_edf016fa_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+     WATCH_INDEX_MISSION_STATUS = 0,
+     WATCH_INDEX_INVENTORY,
+     WATCH_INDEX_CONTROL_OPTIONS,
+@@ -81,11 +85,19 @@ typedef enum WATCH_INDEX {
+ } WATCH_INDEX;
+ 
+ typedef enum WATCH_CONTROLLER_OPTIONS_INDEX {
++#ifdef TARGET_WII
++    __ENUMSIGNED_edf016fa_1 = -1, /* keep the enum signed like IDO */
++#endif
++
+     CONTROLLER_OPTIONS_INDEX_STYLE = 0,
+     CONTROLLER_OPTIONS_INDEX_INPUTS
+ } WATCH_CONTROLLER_OPTIONS_INDEX;
+ 
+ typedef enum WATCH_GAME_OPTIONS_INDEX {
++#ifdef TARGET_WII
++    __ENUMSIGNED_edf016fa_2 = -1, /* keep the enum signed like IDO */
++#endif
++
+     GAME_OPTIONS_INDEX_MUSIC = 0,
+     GAME_OPTIONS_INDEX_FX,
+     GAME_OPTIONS_INDEX_LOOK_UPDOWN,
+@@ -99,6 +111,10 @@ typedef enum WATCH_GAME_OPTIONS_INDEX {
+ } WATCH_GAME_OPTIONS_INDEX;
+ 
+ typedef enum WATCH_BRIEF_INDEX {
++#ifdef TARGET_WII
++    __ENUMSIGNED_edf016fa_3 = -1, /* keep the enum signed like IDO */
++#endif
++
+     BRIEF_INDEX_BACKGROUND = 0,
+     BRIEF_INDEX_M,
+     BRIEF_INDEX_Q,
+diff --git a/src/game/padhalllv.c b/src/game/padhalllv.c
+index 70d82ce8..979ecfd6 100644
+--- a/src/game/padhalllv.c
++++ b/src/game/padhalllv.c
+@@ -694,3 +694,250 @@ void waypointDebugTestRandomRoute(void)
+     osSyncPrintf("\n");
+ #endif
+ }
++
++#ifdef TARGET_WII
++/* Autotest bot navigation (port only): follow the level's guard waypoint
++ * network from the player's position to a random far waypoint, re-planning
++ * when the route ends or progress stalls. Writes a stick deflection. */
++#include <math.h>
++#include "game/bondview.h"
++#include "game/player.h"
++#include "game/bg.h"
++f32 get_room_data_float2(void);
++#include "game/stan.h"
++extern coord3d *bondviewGetCurrentPlayersPosition(void);
++extern int log_printf(const char *fmt, ...);
++
++static waypoint *wiibot_route[64];
++static s32 wiibot_idx = -1;
++static u32 wiibot_rng = 12345;
++static s32 wiibot_stall;
++static f32 wiibot_best;
++
++static waypoint *wiibot_pick_far(coord3d *pos)
++{
++    waypoint *pts = g_CurrentSetup.pathwaypoints;
++    s32 count = 0, tries;
++    if (!pts) return NULL;
++    while (pts[count].padID >= 0) count++;
++    if (!count) return NULL;
++    for (tries = 0; tries < 32; tries++) {
++        waypoint *w;
++        PadRecord *pad;
++        f32 dx, dz;
++        wiibot_rng = wiibot_rng * 1103515245u + 12345u;
++        w = &pts[(wiibot_rng >> 8) % count];
++        pad = &g_CurrentSetup.pads[w->padID];
++        dx = pad->pos.x - pos->x;
++        dz = pad->pos.z - pos->z;
++        if (dx * dx + dz * dz > 1500.0f * 1500.0f) return w;
++    }
++    return &pts[(wiibot_rng >> 8) % count];
++}
++
++static void wiibot_plan(coord3d *pos)
++{
++    waypoint *from = waypointFindNearestToPos(pos, 0);
++    waypoint *to = wiibot_pick_far(pos);
++    s32 i;
++    for (i = 0; i < 64; i++) wiibot_route[i] = NULL;
++    wiibot_idx = -1;
++    if (!from || !to) return;
++    if (waypointFindRoute(from, to, wiibot_route, 63) > 0 && wiibot_route[0]) {
++        wiibot_idx = 0;
++        wiibot_stall = 0;
++        wiibot_best = 1e30f;
++        for (i = 0; wiibot_route[i]; i++);
++        log_printf("bot: route %d -> %d, %d steps\n", from->padID, to->padID, i);
++    }
++}
++
++/* returns 0 when there is no waypoint network */
++s32 wiiBotNavigate(s32 *stick_x, s32 *stick_y)
++{
++    coord3d *pos = bondviewGetCurrentPlayersPosition();
++    PadRecord *pad;
++    f32 dx, dz, d, fx, fz, cross, dot, err;
++
++    if (!pos || !g_CurrentPlayer || !g_CurrentSetup.pathwaypoints) return 0;
++    {
++        /* a new level: the old route points into freed setup data */
++        static waypoint *wiibot_pts;
++        if (g_CurrentSetup.pathwaypoints != wiibot_pts) {
++            wiibot_pts = g_CurrentSetup.pathwaypoints;
++            wiibot_idx = -1;
++        }
++    }
++    if (wiibot_idx < 0 || !wiibot_route[wiibot_idx]) wiibot_plan(pos);
++    if (wiibot_idx < 0) return 0;
++
++    pad = &g_CurrentSetup.pads[wiibot_route[wiibot_idx]->padID];
++    dx = pad->pos.x - pos->x;
++    dz = pad->pos.z - pos->z;
++    d = sqrtf(dx * dx + dz * dz);
++
++    if (d < 120.0f) {               /* reached this waypoint: next one */
++        wiibot_idx++;
++        wiibot_best = 1e30f;
++        wiibot_stall = 0;
++        return 1;
++    }
++    if (d < wiibot_best - 10.0f) { wiibot_best = d; wiibot_stall = 0; }
++    else if (++wiibot_stall > 240) { /* 4 s without progress: re-plan */
++        log_printf("bot: stalled %d units from pad %d, re-plan\n", (int)d, wiibot_route[wiibot_idx]->padID);
++        wiibot_idx = -1;
++        return 1;
++    }
++
++    /* facing vector in world x/z (same as theta_transform) */
++    {
++        f32 th = g_CurrentPlayer->vv_theta * (3.14159265f / 180.0f);
++        fx = -sinf(th);
++        fz = cosf(th);
++    }
++    dx /= d; dz /= d;
++    dot = fx * dx + fz * dz;
++    cross = fx * dz - fz * dx;
++    /* heading error in degrees without atan2 (cross = sin, dot = cos) */
++    if (dot >= 0.0f) err = cross * 57.3f;                 /* |err| <= ~57 */
++    else err = cross >= 0.0f ? 90.0f + (-dot) * 90.0f : -90.0f - (-dot) * 90.0f;
++
++    *stick_x = (s32)(err * 2.0f);
++    if (*stick_x > 80) *stick_x = 80;
++    if (*stick_x < -80) *stick_x = -80;
++    *stick_y = (err > -40.0f && err < 40.0f) ? 70 : 15;
++    return 1;
++}
++#endif
++
++/* camera tour (test only): put Bond on waypoint pad number k of n spread over
++ * the level, looking along theta degrees, at full health. Returns the pad id or -1. */
++int wii_cam_skip_pad = -1;
++s32 wiiCamPlace(s32 k, s32 n, f32 theta)
++{
++    waypoint *wp = g_CurrentSetup.pathwaypoints;
++    s32 count, i, tries;
++    PadRecord *pad;
++    StandTile *stan;
++    coord3d p;
++    f32 h;
++
++    if (!wp || !g_CurrentPlayer || !g_CurrentPlayer->prop || n <= 0) return -1;
++    for (count = 0; wp[count].padID >= 0 && count < 4096; count++);
++    if (!count) return -1;
++    i = (s32)(((s64)(2 * k + 1) * count) / (2 * n)) % count;
++    for (tries = 0; tries < count; tries++, i = (i + 1) % count) {
++        pad = &g_CurrentSetup.pads[wp[i].padID];
++        if (pad->stan && wp[i].padID != wii_cam_skip_pad) break;
++    }
++    if (tries == count) return -1;
++
++    if (theta < 0.0f && wp[i].neighbours && wp[i].neighbours[0] >= 0) {
++        /* look down the path towards a neighbouring waypoint (k picks which) */
++        s32 nn, j;
++        PadRecord *q;
++        for (nn = 0; wp[i].neighbours[nn] >= 0 && nn < 32; nn++);
++        j = wp[i].neighbours[k % nn];
++        q = &g_CurrentSetup.pads[wp[j].padID];
++        theta = atan2f(-(q->pos.x - pad->pos.x), q->pos.z - pad->pos.z) * (180.0f / 3.14159265f);
++        if (theta < 0.0f) theta += 360.0f;
++    }
++    if (theta < 0.0f) theta = (f32)((k * 137) % 360);
++    stan = pad->stan;
++    h = bondviewYPositionRelated(pad->stan, pad->pos.x, pad->pos.z);
++    p.x = pad->pos.x;
++    p.y = g_CurrentPlayer->eyeheight + h;
++    p.z = pad->pos.z;
++    {
++        /* pads in doorways sit on the room edge, inside a closed door: step into the room */
++        s32 r = pad->stan->room, a;
++        f32 sc = get_room_data_float2();
++        for (a = 0; a < 3; a += 2) {
++            f32 lo = g_BgRoomInfo[r].minbounds.f[a] * sc, hi = g_BgRoomInfo[r].maxbounds.f[a] * sc;
++            f32 *v = a ? &p.z : &p.x;
++            if (hi - lo > 240.0f) {
++                if (*v < lo + 80.0f) *v = lo + 80.0f;
++                if (*v > hi - 80.0f) *v = hi - 80.0f;
++            }
++        }
++        if (p.x != pad->pos.x || p.z != pad->pos.z) {
++            StandTile *t = pad->stan;
++            coord3d from;
++            from.x = pad->pos.x; from.y = pad->pos.y; from.z = pad->pos.z;
++            if (stanTestLineUnobstructed(&t, from.x, from.z, p.x, p.z, 0x13, 0.0f, 1.0f, 0.0f, 1.0f) && t) {
++                h = bondviewYPositionRelated(t, p.x, p.z);
++                p.y = g_CurrentPlayer->eyeheight + h;
++                log_printf("cam: pad %d on room edge, moved %d %d\n", wp[i].padID, (int)(p.x - pad->pos.x), (int)(p.z - pad->pos.z));
++                stan = t;
++            } else {
++                p.x = pad->pos.x; p.z = pad->pos.z;
++            }
++        }
++    }
++    g_CurrentPlayer->field_70 = h;
++    g_CurrentPlayer->stanHeight = h;
++    g_CurrentPlayer->field_6C = h / 0.17000002f;
++    change_player_pos_to_target(&g_CurrentPlayer->field_488, &p, stan);
++    g_CurrentPlayer->prop->pos.x = g_CurrentPlayer->bondprevpos.x = p.x;
++    g_CurrentPlayer->prop->pos.y = g_CurrentPlayer->bondprevpos.y = p.y;
++    g_CurrentPlayer->prop->pos.z = g_CurrentPlayer->bondprevpos.z = p.z;
++    g_CurrentPlayer->prop->stan = stan;
++    g_CurrentPlayer->field_3B8.x = g_CurrentPlayer->field_488.pos.x / 0.100000024f;
++    g_CurrentPlayer->field_3B8.y = g_CurrentPlayer->field_488.pos.y / 0.100000024f;
++    g_CurrentPlayer->field_3B8.z = g_CurrentPlayer->field_488.pos.z / 0.100000024f;
++    g_CurrentPlayer->vv_theta = theta;
++    g_CurrentPlayer->field_488.theta_transform.x = -sinf(theta * (3.14159265f / 180.0f));
++    g_CurrentPlayer->field_488.theta_transform.y = 0.0f;
++    g_CurrentPlayer->field_488.theta_transform.z = cosf(theta * (3.14159265f / 180.0f));
++    g_CurrentPlayer->vv_verta = 0.0f;
++    g_CurrentPlayer->bondhealth = 1.0f;
++    log_printf("cam: set pad %d at %d %d %d theta %d\n", wp[i].padID, (int)p.x, (int)p.y, (int)p.z, (int)theta);
++    return wp[i].padID;
++}
++
++extern s32 g_BgCurrentRoom;
++int wii_bglog = 0;
++int wii_cam_debug = 0;
++void wiiCamKeepAlive(void)
++{
++    static s32 n;
++    if (g_CurrentPlayer) g_CurrentPlayer->bondhealth = 1.0f;
++    if (wii_cam_debug && g_CurrentPlayer && g_CurrentPlayer->prop && (++n % 30) == 0)
++        log_printf("cam: pos %d %d %d theta %d stan %p room %d %d\n", (int)g_CurrentPlayer->prop->pos.x, (int)g_CurrentPlayer->prop->pos.y,
++                   (int)g_CurrentPlayer->prop->pos.z, (int)g_CurrentPlayer->vv_theta, (void *)g_CurrentPlayer->prop->stan,
++                   g_CurrentPlayer->field_488.current_tile_ptr_for_portals ? g_CurrentPlayer->field_488.current_tile_ptr_for_portals->room : -1,
++                   (int)g_BgCurrentRoom);
++    if (wii_cam_debug && g_CurrentPlayer && (n % 30) == 0) {
++        s32 r = g_BgCurrentRoom;
++        log_printf("cam: room %d scale %d/1000 bounds %d %d %d .. %d %d %d\n", r, (int)(get_room_data_float2() * 1000),
++                   (int)g_BgRoomInfo[r].minbounds.x, (int)g_BgRoomInfo[r].minbounds.y, (int)g_BgRoomInfo[r].minbounds.z,
++                   (int)g_BgRoomInfo[r].maxbounds.x, (int)g_BgRoomInfo[r].maxbounds.y, (int)g_BgRoomInfo[r].maxbounds.z);
++    }
++}
++
++/* camera tour: turn Bond on the spot */
++/* camera tour: look up (positive) or down */
++void wiiCamPitch(f32 deg)
++{
++    if (!g_CurrentPlayer) return;
++    g_CurrentPlayer->vv_verta = deg;
++    g_CurrentPlayer->vv_verta360 = deg < 0.0f ? deg + 360.0f : deg;
++}
++
++void wiiCamTurn(f32 deg)
++{
++    f32 th;
++    if (!g_CurrentPlayer) return;
++    th = g_CurrentPlayer->vv_theta + deg;
++    while (th >= 360.0f) th -= 360.0f;
++    while (th < 0.0f) th += 360.0f;
++    g_CurrentPlayer->vv_theta = th;
++    g_CurrentPlayer->field_488.theta_transform.x = -sinf(th * (3.14159265f / 180.0f));
++    g_CurrentPlayer->field_488.theta_transform.z = cosf(th * (3.14159265f / 180.0f));
++}
++
++/* camera tour: forget the bot's route (Bond was just teleported) */
++void wiiBotReset(void)
++{
++    wiibot_idx = -1;
++}
+diff --git a/src/game/propobj.c b/src/game/propobj.c
+index 0ae7a3f4..c2180b8f 100644
+--- a/src/game/propobj.c
++++ b/src/game/propobj.c
+@@ -10268,6 +10268,9 @@ void generate_language_specific_text_for_weapon(u8 *finalstring, ITEM_IDS itemty
+     u32 morethan2players;
+ 
+     morethan2players = FALSE;
++#ifdef TARGET_WII
++    finalstring[0] = '\0'; /* 3+ players non-JP path strcats onto an uninitialised buffer */
++#endif
+ 
+     if (j_text_trigger != 0)
+     {
+diff --git a/src/game/sky.c b/src/game/sky.c
+index 4e299495..cbd16d0d 100644
+--- a/src/game/sky.c
++++ b/src/game/sky.c
+@@ -1443,7 +1443,51 @@ bool skyVerticesAreTheSame(SkyRelated38 *arg0, SkyRelated38 *arg1)
+ /*
+ * Address: 0x7F097818
+ */
++#ifdef TARGET_WII
++/* The sky is drawn as raw RDP triangles (edge/shade/texture coefficients streamed
++ * through RDPHALF commands for Rare's microcode). The Wii renderer takes the
++ * screen-space vertices instead: opcode 0x0E, low byte = number of 8-byte data
++ * words that follow; per vertex screen x, y (pixels), clip w, s, t (10.5), rgba. */
++static Gfx *wiiSkyEmit(Gfx *gdl, SkyRelated38 **v, s32 n)
++{
++    f32 *d;
++    s32 i;
++    s32 words = (n * 6 * 4 + 7) / 8;
++
++    gdl->words.w0 = 0x0E000000 | words;
++    gdl->words.w1 = 0;
++    gdl++;
++    d = (f32 *)gdl;
++
++    for (i = 0; i < n; i++, d += 6)
++    {
++        u32 c = ((u32)(v[i]->r + 0.5f) & 0xff) << 24 | ((u32)(v[i]->g + 0.5f) & 0xff) << 16
++              | ((u32)(v[i]->b + 0.5f) & 0xff) << 8 | ((u32)(v[i]->a + 0.5f) & 0xff);
++        d[0] = v[i]->unk28 * 0.25f;
++        d[1] = v[i]->unk2c * 0.25f;
++        d[2] = v[i]->unk0c;
++        d[3] = v[i]->unk20;
++        d[4] = v[i]->unk24;
++        *(u32 *)&d[5] = c;
++    }
++
++    return gdl + words;
++}
++#endif
++
++#ifdef TARGET_WII
++static Gfx *skyRenderTri_rdp(Gfx *gdl, SkyRelated38 *arg1, SkyRelated38 *arg2, SkyRelated38 *arg3, f32 arg4, bool textured);
+ Gfx *skyRenderTri(Gfx *gdl, SkyRelated38 *arg1, SkyRelated38 *arg2, SkyRelated38 *arg3, f32 arg4, bool textured)
++{
++    SkyRelated38 *v[3];
++    v[0] = arg1; v[1] = arg2; v[2] = arg3;
++    (void)skyRenderTri_rdp;
++    return wiiSkyEmit(gdl, v, 3);
++}
++static Gfx *skyRenderTri_rdp(Gfx *gdl, SkyRelated38 *arg1, SkyRelated38 *arg2, SkyRelated38 *arg3, f32 arg4, bool textured)
++#else
++Gfx *skyRenderTri(Gfx *gdl, SkyRelated38 *arg1, SkyRelated38 *arg2, SkyRelated38 *arg3, f32 arg4, bool textured)
++#endif
+ {
+     SkyRelated38 *sp484;
+     SkyRelated38 *sp480;
+@@ -1939,7 +1983,19 @@ Gfx *skyRenderTri(Gfx *gdl, SkyRelated38 *arg1, SkyRelated38 *arg2, SkyRelated38
+ /*
+ * Address: 0x7F098A2C
+ */
++#ifdef TARGET_WII
++static Gfx *skyRenderFull_rdp(Gfx *gdl, SkyRelated38 *arg1, SkyRelated38 *arg2, SkyRelated38 *arg3, SkyRelated38 *arg4, f32 arg5);
+ Gfx *skyRenderFull(Gfx *gdl, SkyRelated38 *arg1, SkyRelated38 *arg2, SkyRelated38 *arg3, SkyRelated38 *arg4, f32 arg5)
++{
++    SkyRelated38 *v[4];
++    v[0] = arg1; v[1] = arg2; v[2] = arg3; v[3] = arg4;
++    (void)skyRenderFull_rdp;
++    return wiiSkyEmit(gdl, v, 4);
++}
++static Gfx *skyRenderFull_rdp(Gfx *gdl, SkyRelated38 *arg1, SkyRelated38 *arg2, SkyRelated38 *arg3, SkyRelated38 *arg4, f32 arg5)
++#else
++Gfx *skyRenderFull(Gfx *gdl, SkyRelated38 *arg1, SkyRelated38 *arg2, SkyRelated38 *arg3, SkyRelated38 *arg4, f32 arg5)
++#endif
+ {
+     SkyRelated38 *sp4cc;
+     SkyRelated38 *sp4c8;
+diff --git a/src/game/spectrum.h b/src/game/spectrum.h
+index 69c15b10..d258f294 100644
+--- a/src/game/spectrum.h
++++ b/src/game/spectrum.h
+@@ -3,6 +3,10 @@
+ #include <ultra64.h>
+ 
+ typedef enum SPECTRUMROMS {
++#ifdef TARGET_WII
++    __ENUMSIGNED_d888ee73_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+     ROM_SABRE,
+     ROM_ATIC,
+     ROM_JETPAC,
+diff --git a/src/game/stan.c b/src/game/stan.c
+index 498f54c5..0f353ed5 100644
+--- a/src/game/stan.c
++++ b/src/game/stan.c
+@@ -137,7 +137,14 @@ const char aStanlinelog[] = "-stanlinelog";
+ // forward declarations
+ 
+ s32 stanIsSpecialBit1Set(StandTile *arg0, struct StandTileLocusCallbackRecord* arg1);
++#ifdef TARGET_WII
++/* floats, as the caller passes them: on PPC they travel in FPRs, so int
++ * parameters shifted outFlags into the wrong register */
++s32 stanCheckLinkedSpecialTile(StandTile *tile, s32 pointIdx, f32 arg2, f32 arg3, f32 arg4, s32 *outFlags);
++#else
+ s32 stanCheckLinkedSpecialTile(StandTile *tile, s32 pointIdx, s32 arg2, s32 arg3, s32 arg4, s32 *outFlags);
++#endif
++
+ s32 sub_GAME_7F0B21B0(StandTile **tileStack, f32 target_x, f32 target_z, f32 radius, s32 *rooms, s32 *count_rtn, s32 bufMax);
+ f32 getShortest2dDispToInfTripleEdge(StandTile *tile, s32 start3index, f32 p_x, f32 p_z);
+ StanCollisionResult sub_GAME_7F0B1DDC(struct StandTile**, f32, f32, f32, standTileLocusCallback_A_t, standTileLocusCallback_B_t, standTileLocusCallback_C_t, struct StandTileLocusCallbackRecord*);
+@@ -2115,7 +2122,11 @@ void getTileEdgePoints(StandTile *tile, s32 pointI, coord3d *currPntRtn, coord3d
+ StanCollisionResult sub_GAME_7F0B1DDC(StandTile **startTile, f32 x, f32 z, f32 radius, standTileLocusCallback_A_t callbackA, standTileLocusCallback_B_t callbackB, standTileLocusCallback_C_t callbackC, struct StandTileLocusCallbackRecord *record)
+ {
+     s32 i;
++#ifdef TARGET_WII
++    StandTile *tileStack[64]; /* cat reaches 41 before the limit check; IDO's frame absorbed the overflow */
++#else
+     StandTile *tileStack[39];
++#endif
+     StandTile *tile;
+     StandTile *linkedTile;
+     s32 visitedCount;
+@@ -2336,7 +2347,13 @@ s32 stanIsSpecialBit1Set(StandTile *arg0, struct StandTileLocusCallbackRecord *a
+ /**
+  * Address: 7F0B2274
+  */
++#ifdef TARGET_WII
++/* floats, as the caller passes them: on PPC they travel in FPRs, so int
++ * parameters shifted outFlags into the wrong register */
++s32 stanCheckLinkedSpecialTile(StandTile *tile, s32 pointIdx, f32 arg2, f32 arg3, f32 arg4, s32 *outFlags)
++#else
+ s32 stanCheckLinkedSpecialTile(StandTile *tile, s32 pointIdx, s32 arg2, s32 arg3, s32 arg4, s32 *outFlags)
++#endif
+ {
+     u16 link;
+     StandTile *target;
+@@ -2374,6 +2391,15 @@ s32 stanTileDistanceRelated(StandTile **arg0, f32 arg1, f32 arg2, f32 arg3, stru
+ {
+     s32 i;
+ 
++#ifdef TARGET_WII
++    /* The matching loop clears 64 bytes of a 16-byte record; under GCC that
++     * zeroed the caller's tile pointer living next to it on the stack. */
++    ((s32*)arg4)[0] = 0;
++    ((s32*)arg4)[1] = 0;
++    ((s32*)arg4)[2] = 0;
++    ((s32*)arg4)[3] = 0;
++    if (0)
++#endif
+     // HACK:
+     for(i=0;;)
+     {
+diff --git a/src/game/stan.h b/src/game/stan.h
+index d7860878..8431fac0 100644
+--- a/src/game/stan.h
++++ b/src/game/stan.h
+@@ -27,6 +27,10 @@ struct move_bond_collision {
+ };
+ 
+ typedef enum StanCollisionResult {
++#ifdef TARGET_WII
++    __ENUMSIGNED_512ef405_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+     STAN_COLLISION_NONE = -2,
+     STAN_COLLISION_FOUND = 2,
+     STAN_COLLISION_TRAVERSAL_LIMIT = 5
+diff --git a/src/game/textrelated.h b/src/game/textrelated.h
+index db6f0625..6e95d9e3 100644
+--- a/src/game/textrelated.h
++++ b/src/game/textrelated.h
+@@ -4,6 +4,10 @@
+ #include "bondtypes.h"
+ 
+ enum TEXT_ORIENTATION {
++#ifdef TARGET_WII
++    __ENUMSIGNED_c4298189_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+     ROT_NORMAL = 0,
+     ROT_90CW
+ };
+diff --git a/src/joy.c b/src/joy.c
+index 6f3df064..ee842891 100644
+--- a/src/joy.c
++++ b/src/joy.c
+@@ -75,12 +75,20 @@ u8 g_ConnectedControllers = 0;
+ u8 g_ControllerStates = 0;
+ 
+ typedef enum {
++#ifdef TARGET_WII
++    __ENUMSIGNED_b9ad7e60_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+     RUMBLEPAKINITSTATE_ERROR = -1,
+     RUMBLEPAKINITSTATE_NOT_READY,
+     RUMBLEPAKINITSTATE_READY
+ } RUMBLEPAKINITSTATE;
+ 
+ typedef enum {
++#ifdef TARGET_WII
++    __ENUMSIGNED_b9ad7e60_1 = -1, /* keep the enum signed like IDO */
++#endif
++
+     RUMBLEPAKSTATE_OFF,
+     RUMBLEPAKSTATE_ON,
+     RUMBLEPAKSTATE_UNKNOWN
+diff --git a/src/libultra/audio/synthInternals.h b/src/libultra/audio/synthInternals.h
+index fc2f83aa..a156b950 100644
+--- a/src/libultra/audio/synthInternals.h
++++ b/src/libultra/audio/synthInternals.h
+@@ -31,6 +31,10 @@
+  * filter message ids
+  */
+ enum {
++#ifdef TARGET_WII
++    __ENUMSIGNED_19bad683_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+     AL_FILTER_FREE_VOICE,
+     AL_FILTER_SET_SOURCE,
+     AL_FILTER_ADD_SOURCE,
+@@ -74,6 +78,10 @@ enum {
+  * filter types
+  */
+ enum {
++#ifdef TARGET_WII
++    __ENUMSIGNED_19bad683_1 = -1, /* keep the enum signed like IDO */
++#endif
++
+     AL_ADPCM,
+     AL_RESAMPLE,
+     AL_BUFFER,
+diff --git a/src/libultrare/libc/xprintf.c b/src/libultrare/libc/xprintf.c
+index 05829ef6..5f371357 100644
+--- a/src/libultrare/libc/xprintf.c
++++ b/src/libultrare/libc/xprintf.c
+@@ -35,9 +35,19 @@ static char spaces[] = "                                ";
+ static char zeroes[] = "00000000000000000000000000000000";
+ 
+ static void _Putfld(printf_struct *pf, va_list *pap, char code, char *ac);
+-int _Printf(outfun prout, char *arg, const char *fmt, va_list args)
++#ifdef TARGET_WII
++/* PPC va_list is an array type: a parameter of that type decays to a pointer,
++ * so `&args` would not be a `va_list *`.  Work on a local copy instead. */
++int _Printf(outfun prout, u8 *arg, const u8 *fmt, va_list args_in)
+ {
++    va_list args;
+     printf_struct x;
++    __builtin_va_copy(args, args_in);
++#else
++int _Printf(outfun prout, u8 *arg, const u8 *fmt, va_list args)
++{
++    printf_struct x;
++#endif
+     const char *s;
+     char c;
+     const char *t;
+@@ -57,7 +67,7 @@ int _Printf(outfun prout, char *arg, const char *fmt, va_list args)
+             }
+         }
+ 
+-        PUT(fmt, s - fmt);
++        PUT(fmt, s - (const char *)fmt);
+         if (c == 0)
+             return x.size;
+         fmt = ++s;
+diff --git a/src/memp.h b/src/memp.h
+index 9faf5031..c88c55e5 100644
+--- a/src/memp.h
++++ b/src/memp.h
+@@ -29,6 +29,10 @@ typedef struct s_mempMVALS { //mempSizes
+ // Pool Names
+ enum MEMPOOL
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_775b10e2_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+     MEMPOOL_TOTAL, // the mempool starts at _bssSegmentEnd and ends at _stacksSegmentStart
+     MEMPOOL_MF,
+     MEMPOOL_2,
+@@ -41,6 +45,10 @@ enum MEMPOOL
+ 
+ typedef enum MEMP_ADD_ENTRY_RESULT
+ {
++#ifdef TARGET_WII
++    __ENUMSIGNED_775b10e2_1 = -1, /* keep the enum signed like IDO */
++#endif
++
+     MEMP_ADD_ENTRY_SUCCESS = 1,
+     MEMP_ADD_ENTRY_NOT_LAST_ALLOCATION = 2
+ } MEMP_ADD_ENTRY_RESULT;
+diff --git a/src/music.h b/src/music.h
+index 7c236fd6..b7a695e9 100644
+--- a/src/music.h
++++ b/src/music.h
+@@ -53,6 +53,10 @@ typedef struct
+ } RareALSeqBankFile;
+ 
+ typedef enum MUSIC_FADESTATE_e {
++#ifdef TARGET_WII
++    __ENUMSIGNED_f06e1bde_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+     /**
+      * Music track is fading out.
+      */
+diff --git a/src/rmon.c b/src/rmon.c
+index 3f14a037..0eec15a6 100644
+--- a/src/rmon.c
++++ b/src/rmon.c
+@@ -18,6 +18,10 @@
+ #define RMON_MESSAGE_PRINTF_BUFFER_LENGTH 56
+ 
+ enum RMON_MESG_TYPE {
++#ifdef TARGET_WII
++    __ENUMSIGNED_9ec87414_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+     RMON_MESG_TEST = 1,
+     RMON_MESG_PRINTF
+ };
+diff --git a/src/snd.h b/src/snd.h
+index 46899b38..b7c92cbf 100644
+--- a/src/snd.h
++++ b/src/snd.h
+@@ -10,6 +10,10 @@
+ #define SFX_SLOT_COUNT   7
+ 
+ enum SoundFlags {
++#ifdef TARGET_WII
++    __ENUMSIGNED_efcd055d_0 = -1, /* keep the enum signed like IDO */
++#endif
++
+     SOUND_FLAG_FINAL_IN_SEQUENCE = 1 << 0,
+     SOUND_FLAG_LOOPED            = 1 << 1,
+     SOUND_FLAG_PLAYING           = 1 << 2,
+@@ -22,6 +26,10 @@ enum SoundFlags {
+ #define AL_SNDP_GROUP_VOLUME_MAX 32767
+ 
+ enum SoundState {
++#ifdef TARGET_WII
++    __ENUMSIGNED_efcd055d_1 = -1, /* keep the enum signed like IDO */
++#endif
++
+     SOUND_STATE_NONE,
+     SOUND_STATE_PLAYING,
+     SOUND_STATE_STOPPING,
+@@ -36,6 +44,10 @@ enum SoundState {
+  * except this version is bitwise.
+  */
+ typedef enum ALSndpMsgType_e {
++#ifdef TARGET_WII
++    __ENUMSIGNED_efcd055d_2 = -1, /* keep the enum signed like IDO */
++#endif
++
+     AL_SNDP_PLAY_EVT       = (1 << 0),
+     AL_SNDP_STOP_EVT       = (1 << 1),
+     AL_SNDP_PAN_EVT        = (1 << 2),
+diff --git a/tools/wii_ido_preprocess.sh b/tools/wii_ido_preprocess.sh
+new file mode 100644
+index 00000000..b603290d
+--- /dev/null
++++ b/tools/wii_ido_preprocess.sh
+@@ -0,0 +1,12 @@
++#!/bin/bash
++# Run IDO's preprocessor over the sources whose macro metaprogramming only the
++# SGI cpp understands; the plain-C output is then compiled by GCC for the Wii.
++
++cd /home/dev/project
++mkdir -p build/wii_pre
++FLAGS="-I . -I include -I include/ultra64 -I include/PR -I src -I src/game -I src/inflate -mips2 -32 -DVERSION_US -DLANG_US -DREFRESH_NTSC -DLEFTOVERDEBUG -DLEFTOVERSPECTRUM -DBUGFIX_R0 -DTARGET_N64 -DTARGET_WII"
++CC=tools/ido5.3_recomp/cc
++sed -E -e ':loop s/PRINT\("(..*?)(.)"/PRINT\("\1",\x27\2\x27/g; tloop; s/(PRINT\(.*?)\x27\\\x27,\x27(.)\x27(.*)\)/\1\x27\\\2\x27\3\)/g; s/(PRINT\()"(.)"(.*)\)/\1\x27\2\x27\3\)/g; s/PRINT\((.*)\)/PRINT\(\1,\x27\\0\x27\,)/g; s/PRINT\((.*)\)/AI_PRINT,\1/g' src/game/chraidata.c \
++  | $CC -E $FLAGS tools/include-stdin.c > build/wii_pre/chraidata.i
++$CC -E $FLAGS src/game/pobjdata.c > build/wii_pre/pobjdata.i
++wc -c build/wii_pre/*.i

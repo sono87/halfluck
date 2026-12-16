@@ -1,0 +1,24 @@
+# Never commit game data: ROMs, extracted assets, remaster files, builds
+*.z64
+*.n64
+*.v64
+*.xex
+*.slwa
+*.sltx
+*.gwl
+*.gwa
+*.gxt
+hdmusic/
+decomp/
+sd/
+port/build/
+port/game/pre/
+port/*.dol
+port/*.elf
+__pycache__/
+hdexport-work/
+*.pcm
+*.xma
+
+# the bundled Python (tools/make_python_bundle.py); shipped in the release, not in git
+/python/

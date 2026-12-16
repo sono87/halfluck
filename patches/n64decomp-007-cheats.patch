@@ -1,0 +1,81 @@
+diff --git a/src/game/front.c b/src/game/front.c
+index 7eef6c91..f9d694fd 100644
+--- a/src/game/front.c
++++ b/src/game/front.c
+@@ -1004,6 +1004,27 @@ Gfx *frontPrintText(Gfx *gdl, s32 *x, s32 *y, s8 *text, s32 second_font_table, s
+ 
+ s32 frontCheckIfCheatIsUnlocked(s32 cheat)
+ {
++#ifdef TARGET_WII
++    /* "cheats" file next to boot.dol: every cheat of the cheat menu is available. */
++    {
++        extern int wii_all_cheats;
++        if (wii_all_cheats) {
++            switch (cheat) {
++            case CHEAT_INVINCIBILITY: case CHEAT_ALLGUNS: case CHEAT_INVISIBILITY:
++            case CHEAT_INFINITE_AMMO: case CHEAT_DK_MODE: case CHEAT_TINY_BOND:
++            case CHEAT_PAINTBALL: case CHEAT_MAGNUM: case CHEAT_LASER: case CHEAT_GOLDEN_GUN:
++            case CHEAT_SILVER_PP7: case CHEAT_GOLD_PP7: case CHEAT_NO_RADAR_MP:
++            case CHEAT_TURBO_MODE: case CHEAT_FAST_ANIMATION: case CHEAT_SLOW_ANIMATION:
++            case CHEAT_ENEMY_ROCKETS: case CHEAT_2X_ROCKET_LAUNCHER: case CHEAT_2X_GRENADE_LAUNCHER:
++            case CHEAT_2X_RCP90: case CHEAT_2X_THROWING_KNIFE: case CHEAT_2X_HUNTING_KNIFE:
++            case CHEAT_2X_LASER:
++                return 1;
++            default:
++                break;
++            }
++        }
++    }
++#endif
+     switch(cheat)
+     {
+         case CHEAT_EXTRA_MP_CHARS:
+@@ -2763,6 +2784,19 @@ void interface_menu06_modesel(void)
+             cheat_available[i] = FALSE;
+         }
+     }
++#ifdef TARGET_WII
++    {
++        extern int wii_all_cheats;
++        extern int log_printf(const char *fmt, ...);
++        static int logged;
++        if (wii_all_cheats && !logged) {
++            u32 n = 0;
++            for (i = CHEAT_EXTRA_MP_CHARS; i != CHEAT_INVALID; i++) n += cheat_available[i];
++            log_printf("cheats: mode select offers the cheat menu (%d) with %u cheats\n", is_cheat_menu_available, n);
++            logged = 1;
++        }
++    }
++#endif
+     viSetFovY(FOV_Y_F);
+     viSetAspect(ASPECT_RATIO_SD);
+     viSetZRange(100.0f, 10000.0f);
+diff --git a/src/game/file2.c b/src/game/file2.c
+--- a/src/game/file2.c
++++ b/src/game/file2.c
+@@ -647,6 +647,12 @@
+             {
+                 return STAGESTATUS_COMPLETED; //found on first try, stage has been completed and a time saved.
+             }
++#ifdef TARGET_WII
++            {   /* "alllevels" file next to boot.dol: every stage and difficulty is open */
++                extern int wii_all_levels;
++                if (wii_all_levels) return STAGESTATUS_UNLOCKED;
++            }
++#endif
+ 
+             if ((levelid == SP_LEVEL_AZTEC && difficulty < DIFFICULTY_SECRET) ||
+                 (levelid == SP_LEVEL_EGYPT && difficulty < DIFFICULTY_00))
+@@ -1410,6 +1416,12 @@
+ 
+     save = fileGetSaveForFoldernum(folder);
+ 
++#ifdef TARGET_WII
++    {   /* "alllevels" file: 007 mode is open too */
++        extern int wii_all_levels;
++        if (wii_all_levels && save != NULL) return TRUE;
++    }
++#endif
+     if (save != NULL)
+     {
+         if ((save->flag_007 & 1))
